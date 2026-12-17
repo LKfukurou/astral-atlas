@@ -87,7 +87,7 @@ public static class CardExportService
         var topBar = new DockPanel { Margin = new Thickness(0, 0, 0, 20) };
         var worldBadge = new TextBlock
         {
-            Text = $"✦  {world.Name}  ·  OC 角色设定卡",
+            Text = $"✦  {world.Name}  ·  {Loc.Tr("OC 角色设定卡")}",
             FontFamily = bodyFont,
             FontSize = 13,
             Foreground = goldBrush
@@ -169,7 +169,7 @@ public static class CardExportService
         {
             var subParts = new List<string>();
             if (!string.IsNullOrWhiteSpace(character.Title)) subParts.Add(character.Title);
-            if (!string.IsNullOrWhiteSpace(character.Alias)) subParts.Add($"别名：{character.Alias}");
+            if (!string.IsNullOrWhiteSpace(character.Alias)) subParts.Add($"{Loc.Tr("别名：")}{character.Alias}");
             idStack.Children.Add(new TextBlock
             {
                 Text = string.Join("  ·  ", subParts),
@@ -336,7 +336,7 @@ public static class CardExportService
 
         // Top badge & watermark
         sb.AppendLine(FormattableString.Invariant(
-            $"  <text x=\"{contentLeft:F1}\" y=\"{contentLeft + 14:F1}\" font-family=\"Microsoft YaHei UI, Segoe UI\" font-size=\"13\" fill=\"#D9B66B\">✦  {Esc(world.Name)}  ·  OC 角色设定卡</text>"));
+            $"  <text x=\"{contentLeft:F1}\" y=\"{contentLeft + 14:F1}\" font-family=\"Microsoft YaHei UI, Segoe UI\" font-size=\"13\" fill=\"#D9B66B\">✦  {Esc(world.Name)}  ·  {Esc(Loc.Tr("OC 角色设定卡"))}</text>"));
         sb.AppendLine(FormattableString.Invariant(
             $"  <text x=\"{W - contentLeft:F1}\" y=\"{contentLeft + 14:F1}\" text-anchor=\"end\" font-family=\"STZhongsong, SimSun, Georgia\" font-size=\"13\" fill=\"#7382A8\">星图 · AstralAtlas</text>"));
 
@@ -374,7 +374,7 @@ public static class CardExportService
         {
             var sub = new List<string>();
             if (!string.IsNullOrWhiteSpace(character.Title)) sub.Add(character.Title);
-            if (!string.IsNullOrWhiteSpace(character.Alias)) sub.Add($"别名：{character.Alias}");
+            if (!string.IsNullOrWhiteSpace(character.Alias)) sub.Add($"{Loc.Tr("别名：")}{character.Alias}");
             sb.AppendLine(FormattableString.Invariant(
                 $"  <text x=\"{idX:F1}\" y=\"{iy:F1}\" font-family=\"Microsoft YaHei UI, Segoe UI\" font-size=\"15\" fill=\"{accentHex}\">{Esc(string.Join("  ·  ", sub))}</text>"));
             iy += 24;
@@ -694,11 +694,11 @@ public static class CardExportService
         {
             if (!string.IsNullOrWhiteSpace(val)) list.Add((lbl, val));
         }
-        AddIf("性别", character.Gender);
-        AddIf("年龄", character.Age);
-        AddIf("种族 / 身份", character.Race);
-        AddIf("所属势力", character.Faction);
-        AddIf("生日 / 星象", character.Birthday);
+        AddIf(Loc.Tr("性别"), character.Gender);
+        AddIf(Loc.Tr("年龄"), character.Age);
+        AddIf(Loc.Tr("种族 / 身份"), character.Race);
+        AddIf(Loc.Tr("所属势力"), character.Faction);
+        AddIf(Loc.Tr("生日 / 星象"), character.Birthday);
         foreach (var cf in character.CustomFields.Take(5))
         {
             if (!string.IsNullOrWhiteSpace(cf.Label) && !string.IsNullOrWhiteSpace(cf.Value))
@@ -712,24 +712,24 @@ public static class CardExportService
         var list = new List<(string, string)>();
         void AddIf(string t, string? c) { if (!string.IsNullOrWhiteSpace(c)) list.Add((t, c)); }
 
-        AddIf("外貌特征", character.Appearance);
-        AddIf("性格解析", character.Personality);
-        AddIf("能力与特长", character.Abilities);
+        AddIf(Loc.Tr("外貌特征"), character.Appearance);
+        AddIf(Loc.Tr("性格解析"), character.Personality);
+        AddIf(Loc.Tr("能力与特长"), character.Abilities);
 
         var loreMap = world.LoreEntries.ToDictionary(l => l.Id, l => l.Title);
         var skillNames = character.LinkedSkills
             .Select(s => loreMap.TryGetValue(s.LoreId, out var t) ? (string.IsNullOrWhiteSpace(s.CustomNote) ? t : $"{t}（{s.CustomNote}）") : null)
             .Where(x => !string.IsNullOrWhiteSpace(x))
             .ToList();
-        if (skillNames.Count > 0) AddIf("掌握技能卡", string.Join("  ·  ", skillNames!));
+        if (skillNames.Count > 0) AddIf(Loc.Tr("掌握技能卡"), string.Join("  ·  ", skillNames!));
 
         var itemNames = character.LinkedItems
             .Select(i => loreMap.TryGetValue(i.LoreId, out var t) ? (string.IsNullOrWhiteSpace(i.CustomNote) ? t : $"{t}（{i.CustomNote}）") : null)
             .Where(x => !string.IsNullOrWhiteSpace(x))
             .ToList();
-        if (itemNames.Count > 0) AddIf("持有道具卡", string.Join("  ·  ", itemNames!));
+        if (itemNames.Count > 0) AddIf(Loc.Tr("持有道具卡"), string.Join("  ·  ", itemNames!));
 
-        AddIf("背景故事", character.Background);
+        AddIf(Loc.Tr("背景故事"), character.Background);
         return list;
     }
 

@@ -338,6 +338,12 @@ public partial class MainWindow : Window
         return atlasPath is not null;
     }
 
+    private void OpenQuickSearch_Click(object sender, RoutedEventArgs e)
+    {
+        if (QuickSearch.IsOpen) QuickSearch.Close();
+        else QuickSearch.Open(_vm);
+    }
+
     private void SaveNow_Click(object sender, RoutedEventArgs e)
         => _vm.SaveCurrentWorld(silent: false);
 
@@ -357,10 +363,57 @@ public partial class MainWindow : Window
             return;
         }
 
-        if (e.Key == Key.S && Keyboard.Modifiers.HasFlag(ModifierKeys.Control))
+        if (QuickSearch.IsOpen)
         {
-            _vm.SaveCurrentWorld(silent: false);
-            e.Handled = true;
+            if (e.Key == Key.Escape)
+            {
+                QuickSearch.Close();
+                e.Handled = true;
+            }
+            return;
+        }
+
+        if (Keyboard.Modifiers.HasFlag(ModifierKeys.Control))
+        {
+            switch (e.Key)
+            {
+                case Key.S:
+                    _vm.SaveCurrentWorld(silent: false);
+                    e.Handled = true;
+                    break;
+                case Key.K:
+                    QuickSearch.Open(_vm);
+                    e.Handled = true;
+                    break;
+                case Key.OemComma:
+                    _vm.ActiveSection = AppSection.Settings;
+                    e.Handled = true;
+                    break;
+                case Key.D1:
+                    _vm.ActiveSection = AppSection.Overview;
+                    e.Handled = true;
+                    break;
+                case Key.D2:
+                    _vm.ActiveSection = AppSection.Characters;
+                    e.Handled = true;
+                    break;
+                case Key.D3:
+                    _vm.ActiveSection = AppSection.Graph;
+                    e.Handled = true;
+                    break;
+                case Key.D4:
+                    _vm.ActiveSection = AppSection.Lore;
+                    e.Handled = true;
+                    break;
+                case Key.D5:
+                    _vm.ActiveSection = AppSection.Timeline;
+                    e.Handled = true;
+                    break;
+                case Key.D6:
+                    _vm.ActiveSection = AppSection.Maps;
+                    e.Handled = true;
+                    break;
+            }
         }
     }
 }

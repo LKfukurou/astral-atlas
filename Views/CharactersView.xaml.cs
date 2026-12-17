@@ -399,23 +399,54 @@ public partial class CharactersView : UserControl
         if (_vm?.SelectedCharacter is null) return;
         var dlg = new OpenFileDialog
         {
-            Title = "选择角色立绘或头像",
-            Filter = "图片文件 (*.png;*.jpg;*.jpeg;*.webp;*.bmp)|*.png;*.jpg;*.jpeg;*.webp;*.bmp"
+            Title = Loc.Tr("选择角色立绘或头像"),
+            Filter = Loc.Tr("图片文件 (*.png;*.jpg;*.jpeg;*.webp;*.bmp)|*.png;*.jpg;*.jpeg;*.webp;*.bmp")
         };
         if (dlg.ShowDialog() == true)
+            CropAndSetAvatar(dlg.FileName);
+    }
+
+    private void PortraitFrame_DragOver(object sender, DragEventArgs e)
+    {
+        e.Effects = TryGetDroppedImageFile(e, out _) ? DragDropEffects.Copy : DragDropEffects.None;
+        e.Handled = true;
+    }
+
+    private void PortraitFrame_Drop(object sender, DragEventArgs e)
+    {
+        if (TryGetDroppedImageFile(e, out var path) && !string.IsNullOrWhiteSpace(path))
         {
-            var crop = new ImageCropDialog(dlg.FileName, defaultRatioTag: "3:4")
-            {
-                Owner = Window.GetWindow(this)
-            };
-            if (crop.ShowDialog() == true && crop.CroppedResult is not null)
-            {
-                var imported = _vm.Storage.SaveCroppedImage(_vm.CurrentWorld.Id, crop.CroppedResult);
-                _vm.SelectedCharacter.AvatarFile = imported;
-                RefreshPortrait(_vm.SelectedCharacter);
-                RefreshFilteredList();
-                _vm.MarkDirty("✦ 已裁剪并更新角色立绘");
-            }
+            e.Handled = true;
+            CropAndSetAvatar(path);
+        }
+    }
+
+    private static bool TryGetDroppedImageFile(DragEventArgs e, out string? path)
+    {
+        path = null;
+        if (!e.Data.GetDataPresent(DataFormats.FileDrop)) return false;
+        if (e.Data.GetData(DataFormats.FileDrop) is not string[] files) return false;
+        string[] exts = [".png", ".jpg", ".jpeg", ".webp", ".bmp"];
+        path = files.FirstOrDefault(f =>
+            System.IO.File.Exists(f) &&
+            exts.Any(ext => f.EndsWith(ext, StringComparison.OrdinalIgnoreCase)));
+        return path is not null;
+    }
+
+    private void CropAndSetAvatar(string imageFilePath)
+    {
+        if (_vm?.SelectedCharacter is null) return;
+        var crop = new ImageCropDialog(imageFilePath, defaultRatioTag: "3:4")
+        {
+            Owner = Window.GetWindow(this)
+        };
+        if (crop.ShowDialog() == true && crop.CroppedResult is not null)
+        {
+            var imported = _vm.Storage.SaveCroppedImage(_vm.CurrentWorld.Id, crop.CroppedResult);
+            _vm.SelectedCharacter.AvatarFile = imported;
+            RefreshPortrait(_vm.SelectedCharacter);
+            RefreshFilteredList();
+            _vm.MarkDirty(Loc.Tr("✦ 已裁剪并更新角色立绘"));
         }
     }
 
@@ -1180,7 +1211,7 @@ public partial class CharactersView : UserControl
         var ch = _vm.SelectedCharacter;
         var logical = CardExportService.MeasureCharacterCardLogicalSize(_vm.CurrentWorld, ch);
 
-        var optDlg = new ExportOptionsDialog($"⤓ 极清导出角色卡 · {ch.Name}", logical.Width, logical.Height)
+        var optDlg = new ExportOptionsDialog(Loc.F("⤓ 极清导出角色卡 · {0}", ch.Name), logical.Width, logical.Height)
         {
             Owner = Window.GetWindow(this)
         };
@@ -1189,9 +1220,9 @@ public partial class CharactersView : UserControl
         bool isSvg = optDlg.SelectedFormat == UltraHdExportFormat.Svg;
         var dlg = new SaveFileDialog
         {
-            Title = isSvg ? "导出真矢量角色设定卡 (SVG)" : $"导出 {(int)optDlg.SelectedPngScale}x 超清角色设定卡 (PNG)",
-            Filter = isSvg ? "真矢量 SVG 图像 (*.svg)|*.svg" : "超清无损 PNG 图片 (*.png)|*.png",
-            FileName = isSvg ? $"{ch.Name}_设定卡_真矢量.svg" : $"{ch.Name}_设定卡_{(int)optDlg.SelectedPngScale}x超清.png"
+            Title = isSvg ? Loc.Tr("导出真矢量角色设定卡 (SVG)") : Loc.F("导出 {0}x 超清角色设定卡 (PNG)", (int)optDlg.SelectedPngScale),
+            Filter = isSvg ? Loc.Tr("真矢量 SVG 图像 (*.svg)|*.svg") : Loc.Tr("超清无损 PNG 图片 (*.png)|*.png"),
+            FileName = isSvg ? $"{ch.Name}_OC_Vector.svg" : $"{ch.Name}_OC_{(int)optDlg.SelectedPngScale}x.png"
         };
         if (dlg.ShowDialog() == true)
         {
@@ -1204,12 +1235,16 @@ public partial class CharactersView : UserControl
                 else
                     CardExportService.ExportCharacterCardPng(_vm.CurrentWorld, ch, dlg.FileName, optDlg.SelectedPngScale);
 
-                _vm.StatusMessage = $"✦ 已极清导出角色设定卡：{System.IO.Path.GetFileName(dlg.FileName)}";
-                MessageBox.Show($"角色设定卡已极清导出至：\n{dlg.FileName}", "星图 · 极清导出成功", MessageBoxButton.OK, MessageBoxImage.Information);
+                _vm.StatusMessage = Loc.F("✦ 已极清导出角色卡：{0}", System.IO.Path.GetFileName(dlg.FileName));
+                ExportFeedbackHelper.ShowExportSuccess(
+                    Window.GetWindow(this),
+                    dlg.FileName,
+                    Loc.F("角色设定卡已极清导出至：\n{0}", dlg.FileName),
+                    "星图 · 极清导出成功");
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"导出失败：{ex.Message}", "导出错误", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Loc.F("导出失败：{0}", ex.Message), Loc.Tr("导出错误"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
             finally
             {
@@ -1259,11 +1294,12 @@ public partial class CharactersView : UserControl
             .Where(f => !newLabelSet.Contains(f.Label) && !string.IsNullOrWhiteSpace(f.Value))
             .ToList();
 
+        var optName = Loc.Tr(templateName);
         if (filledWillDrop.Count > 0)
         {
             var confirm = MessageBox.Show(
-                $"切换为「{templateName}」将替换当前属性组，其中 {filledWillDrop.Count} 项已填写的非同名属性将被清空（如「身高」等同名称属性的值会自动保留）。\n\n确定切换吗？",
-                "切换属性模板",
+                Loc.F("切换为「{0}」将替换当前属性组，其中 {1} 项已填写的非同名属性将被清空（同名属性的值会自动保留）。\n\n确定切换吗？", optName, filledWillDrop.Count),
+                Loc.Tr("切换属性模板"),
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Question);
             if (confirm != MessageBoxResult.Yes)

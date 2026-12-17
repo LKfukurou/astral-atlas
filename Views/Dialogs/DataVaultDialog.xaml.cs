@@ -372,12 +372,12 @@ public partial class DataVaultDialog : Window
             AtlasPackageService.ExportSingleWorld(vm.Storage, vm.CurrentWorld, dlg.FileName);
             Mouse.OverrideCursor = null;
 
-            vm.StatusMessage = $"✦ 已一键导出世界档案包：{Path.GetFileName(dlg.FileName)}";
-            MessageBox.Show(
-                $"世界「{vm.CurrentWorld.Name}」及全部图片资源已打包为专属 .atlas 档案：\n{dlg.FileName}",
-                "星图 · .atlas 导出成功",
-                MessageBoxButton.OK,
-                MessageBoxImage.Information);
+            vm.StatusMessage = Loc.F("✦ 已一键导出世界档案包：{0}", Path.GetFileName(dlg.FileName));
+            ExportFeedbackHelper.ShowExportSuccess(
+                owner,
+                dlg.FileName,
+                Loc.F("世界「{0}」及全部图片资源已打包为专属 .atlas 档案：\n{1}", vm.CurrentWorld.Name, dlg.FileName),
+                "星图 · .atlas 导出成功");
             return true;
         }
         catch (Exception ex)

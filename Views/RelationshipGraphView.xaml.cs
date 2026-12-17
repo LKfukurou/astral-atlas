@@ -2335,12 +2335,16 @@ public partial class RelationshipGraphView : UserControl
                     GraphCanvas, exportBounds, Color.FromRgb(10, 15, 30), dlg.FileName, optDlg.SelectedPngScale);
             }
 
-            _vm.StatusMessage = $"✦ 已极清导出{suffix}：{System.IO.Path.GetFileName(dlg.FileName)}";
-            MessageBox.Show($"{suffix}已极清导出至：\n{dlg.FileName}", "星图 · 极清导出成功", MessageBoxButton.OK, MessageBoxImage.Information);
+            _vm.StatusMessage = Loc.F("✦ 已极清导出{0}：{1}", Loc.Tr(suffix), System.IO.Path.GetFileName(dlg.FileName));
+            ExportFeedbackHelper.ShowExportSuccess(
+                Window.GetWindow(this),
+                dlg.FileName,
+                Loc.F("{0}已极清导出至：\n{1}", Loc.Tr(suffix), dlg.FileName),
+                "星图 · 极清导出成功");
         }
         catch (Exception ex)
         {
-            MessageBox.Show($"导出失败：{ex.Message}", "导出错误", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(Loc.F("导出失败：{0}", ex.Message), Loc.Tr("导出错误"), MessageBoxButton.OK, MessageBoxImage.Error);
         }
         finally
         {

@@ -43,12 +43,22 @@
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"
                                 WindowChrome.IsHitTestVisibleInChrome="True">
                         <StackPanel x:Name="TopActionBar" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button Content="🔍 速查" Style="{StaticResource GhostButtonStyle}"
+                                    Padding="9,4" FontSize="11.5" Margin="0,0,7,0"
+                                    ToolTip="全局快速搜索角色、词条、事件与舆图地点（Ctrl+K）" Click="OpenQuickSearch_Click"/>
                             <Button Content="📦 归档" Style="{StaticResource GhostButtonStyle}"
-                                    Padding="10,4" FontSize="11.5" Margin="0,0,8,0"
+                                    Padding="9,4" FontSize="11.5" Margin="0,0,7,0"
                                     ToolTip="一键导出/导入 .atlas 世界包、管理独立数据目录与历史快照" Click="OpenDataVault_Click"/>
-                            <Button Content="💾 保存" Style="{StaticResource GhostButtonStyle}"
+                            <Button Style="{StaticResource GhostButtonStyle}"
                                     Padding="10,4" FontSize="11.5" Margin="0,0,12,0"
-                                    ToolTip="立即保存当前世界（Ctrl+S）" Click="SaveNow_Click"/>
+                                    ToolTip="立即保存当前世界（Ctrl+S）" Click="SaveNow_Click">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="💾 保存" VerticalAlignment="Center"/>
+                                    <Ellipse Width="7" Height="7" Fill="#F0D28C" Margin="6,0,0,0" VerticalAlignment="Center"
+                                             ToolTip="当前有未保存的更改"
+                                             Visibility="{Binding HasUnsavedChanges, Converter={StaticResource BoolToVis}}"/>
+                                </StackPanel>
+                            </Button>
                         </StackPanel>
                         <Button Style="{StaticResource WindowCaptionButtonStyle}" Click="Minimize_Click"
                                 helpers:UiLocalizer.Skip="True">
@@ -105,7 +115,7 @@
             <!-- ==================== MAIN BODY: LEFT RAIL + CONTENT ==================== -->
             <Grid Grid.Row="1">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="212"/>
+                    <ColumnDefinition Width="232"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
@@ -178,9 +188,14 @@
 
                             <RadioButton x:Name="NavMapsBtn" Style="{StaticResource NavRadioButtonStyle}" GroupName="MainNav"
                                          IsChecked="{Binding IsMaps, Mode=TwoWay}">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="🗺" Width="22" Foreground="{StaticResource GoldBrightBrush}"/>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="🗺" Width="22" Foreground="{StaticResource GoldBrightBrush}" VerticalAlignment="Center"/>
                                     <TextBlock Text="手绘舆图工坊" VerticalAlignment="Center"/>
+                                    <Border Background="#2BF59E0B" BorderBrush="#88F59E0B" BorderThickness="1"
+                                            CornerRadius="6" Padding="5,1" Margin="6,0,0,0" VerticalAlignment="Center"
+                                            helpers:UiLocalizer.Skip="True">
+                                        <TextBlock Text="Beta" FontSize="9.5" FontWeight="SemiBold" Foreground="#FCD34D"/>
+                                    </Border>
                                 </StackPanel>
                             </RadioButton>
                         </StackPanel>
@@ -209,12 +224,17 @@
             <!-- ==================== STATUS BAR ==================== -->
             <Border Grid.Row="2" Background="#090E1C" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,1,0,0" Padding="14,0">
                 <DockPanel>
-                    <TextBlock DockPanel.Dock="Right" Text="快捷键：Ctrl + S 保存 · 支持拖入 .atlas 世界包导入"
+                    <TextBlock DockPanel.Dock="Right" Text="快捷键：Ctrl+K 速查 · Ctrl+S 保存 · Ctrl+1~6 切模块 · 支持拖入 .atlas"
                                FontSize="11" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center"/>
                     <TextBlock Text="{Binding StatusMessage}" FontSize="11.5"
                                Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
                 </DockPanel>
             </Border>
+
+            <!-- ==================== GLOBAL QUICK SEARCH OVERLAY (Ctrl+K) ==================== -->
+            <views:QuickSearchOverlay x:Name="QuickSearch"
+                                      Grid.Row="0" Grid.RowSpan="3"
+                                      Panel.ZIndex="980"/>
 
             <!-- ==================== INTERACTIVE ONBOARDING OVERLAY ==================== -->
             <views:OnboardingOverlay x:Name="OnboardingTour"

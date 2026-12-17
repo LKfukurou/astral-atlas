@@ -29,7 +29,22 @@
                 <!-- Left mode switch + map selector + generator -->
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock Text="🗺 舆图工坊" FontFamily="{StaticResource FontDisplay}" FontSize="16"
-                               Foreground="{StaticResource GoldBrightBrush}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                               Foreground="{StaticResource GoldBrightBrush}" VerticalAlignment="Center" Margin="0,0,7,0"/>
+                    <Button x:Name="MapBetaBadgeBtn" Content="⚠ Beta" Click="ShowMapBetaNotice_Click"
+                            Background="#26F59E0B" Foreground="#FCD34D" BorderBrush="#80F59E0B"
+                            BorderThickness="1" Padding="7,2" FontSize="10.5" FontWeight="SemiBold"
+                            Cursor="Hand" VerticalAlignment="Center" Margin="0,0,10,0"
+                            ToolTip="查看手绘舆图工坊测试版说明">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                        BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7"
+                                        Padding="{TemplateBinding Padding}">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
 
                     <!-- Dual Mode Switcher: Edit vs Explore -->
                     <Border Background="#090F20" BorderBrush="{StaticResource BorderGoldSoftBrush}"
@@ -750,6 +765,59 @@
                         </StackPanel>
                     </ScrollViewer>
                 </Grid>
+            </Border>
+        </Grid>
+
+        <!-- ==================== MAP STUDIO BETA PREVIEW GATE ==================== -->
+        <Grid x:Name="MapBetaOverlay" Grid.Row="0" Grid.RowSpan="3" Panel.ZIndex="950"
+              Background="#D4070B18" Visibility="Visible">
+            <Border Width="540" VerticalAlignment="Center" HorizontalAlignment="Center"
+                    Background="#10182E" BorderBrush="#99F59E0B" BorderThickness="1.3"
+                    CornerRadius="16" Padding="28,24">
+                <Border.Effect>
+                    <DropShadowEffect Color="#000000" BlurRadius="34" Opacity="0.78" ShadowDepth="10"/>
+                </Border.Effect>
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <Border Background="#2BF59E0B" BorderBrush="#88F59E0B" BorderThickness="1"
+                                CornerRadius="8" Padding="9,3" VerticalAlignment="Center" Margin="0,0,10,0">
+                            <TextBlock Text="⚠ BETA 预览功能" FontSize="11.2" FontWeight="SemiBold" Foreground="#FCD34D"/>
+                        </Border>
+                        <TextBlock Text="手绘舆图工坊 · 测试版说明" FontFamily="{DynamicResource FontDisplay}"
+                                   FontSize="18.5" FontWeight="Bold" Foreground="{StaticResource GoldBrightBrush}"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <TextBlock Text="「手绘舆图工坊」目前仍处于持续打磨阶段，现开放供公开测试体验，请知悉以下事项："
+                               FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}"
+                               TextWrapping="Wrap" Margin="0,0,0,12"/>
+
+                    <Border Background="#0B1122" BorderBrush="#263862" BorderThickness="1"
+                            CornerRadius="10" Padding="14,12" Margin="0,0,0,14">
+                        <StackPanel>
+                            <TextBlock Text="1. 当前地图画风、笔刷手感、随机生成地形与印章效果仍在迭代优化中，不代表最终正式版品质。"
+                                       FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" LineHeight="19" Margin="0,0,0,6"/>
+                            <TextBlock Text="2. 后续版本可能调整舆图交互或新增风格包，建议重要作品随时通过右上角「极清导出」或「.atlas 归档」留存备份。"
+                                       FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" LineHeight="19" Margin="0,0,0,6"/>
+                            <TextBlock Text="3. 如发现地形穿帮、笔刷异常或交互建议，欢迎通过设置页的 GitHub Issues 反馈帮助改进。"
+                                       FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" LineHeight="19"/>
+                        </StackPanel>
+                    </Border>
+
+                    <CheckBox x:Name="ChkAcceptMapBeta" Style="{StaticResource AtlasCheckBoxStyle}"
+                              Content="我已了解当前舆图工坊为 Beta 测试预览版，不代表最终正式版呈现"
+                              Foreground="{StaticResource GoldBrightBrush}" FontSize="12.2"
+                              Margin="0,0,0,18" Checked="ChkAcceptMapBeta_Changed" Unchecked="ChkAcceptMapBeta_Changed"/>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="暂不体验，返回总览" Style="{StaticResource GhostButtonStyle}"
+                                Padding="14,8" Margin="0,0,10,0" Click="CancelMapBeta_Click"/>
+                        <Button x:Name="EnterMapBetaBtn" Content="确认并进入体验 →"
+                                Style="{StaticResource GoldPrimaryButtonStyle}"
+                                Padding="16,8" IsEnabled="False" Opacity="0.45"
+                                Click="EnterMapBeta_Click"/>
+                    </StackPanel>
+                </StackPanel>
             </Border>
         </Grid>
     </Grid>

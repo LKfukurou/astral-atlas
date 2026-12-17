@@ -142,7 +142,10 @@
                                 <TextBlock Text="◈ 词条配图 / 地图 / 徽记" Style="{StaticResource CardTitleStyle}"/>
                                 <Border Height="158" CornerRadius="10" Background="#0B1122"
                                         BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1"
-                                        ClipToBounds="True" Cursor="Hand" MouseLeftButtonUp="UploadImage_Click">
+                                        ClipToBounds="True" Cursor="Hand" AllowDrop="True"
+                                        DragOver="LoreImage_DragOver" Drop="LoreImage_Drop"
+                                        MouseLeftButtonUp="UploadImage_Click"
+                                        ToolTip="点击或直接拖拽图片到此处上传裁剪">
                                     <Grid>
                                         <StackPanel x:Name="ImagePlaceholder" VerticalAlignment="Center" HorizontalAlignment="Center">
                                             <TextBlock Text="◈" FontSize="28" Foreground="{StaticResource TextMutedBrush}" HorizontalAlignment="Center"/>

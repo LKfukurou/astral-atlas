@@ -496,22 +496,53 @@ public partial class LoreView : UserControl
         if (_vm?.SelectedLore is null) return;
         var dlg = new OpenFileDialog
         {
-            Title = "选择词条配图 / 徽记 / 器物图",
-            Filter = "图片文件 (*.png;*.jpg;*.jpeg;*.webp;*.bmp)|*.png;*.jpg;*.jpeg;*.webp;*.bmp"
+            Title = Loc.Tr("选择词条配图 / 徽记 / 器物图"),
+            Filter = Loc.Tr("图片文件 (*.png;*.jpg;*.jpeg;*.webp;*.bmp)|*.png;*.jpg;*.jpeg;*.webp;*.bmp")
         };
         if (dlg.ShowDialog() == true)
+            CropAndSetLoreImage(dlg.FileName);
+    }
+
+    private void LoreImage_DragOver(object sender, DragEventArgs e)
+    {
+        e.Effects = TryGetDroppedImagePath(e, out _) ? DragDropEffects.Copy : DragDropEffects.None;
+        e.Handled = true;
+    }
+
+    private void LoreImage_Drop(object sender, DragEventArgs e)
+    {
+        if (TryGetDroppedImagePath(e, out var imgPath) && !string.IsNullOrWhiteSpace(imgPath))
         {
-            var crop = new ImageCropDialog(dlg.FileName, defaultRatioTag: "4:3")
-            {
-                Owner = Window.GetWindow(this)
-            };
-            if (crop.ShowDialog() == true && crop.CroppedResult is not null)
-            {
-                var file = _vm.Storage.SaveCroppedImage(_vm.CurrentWorld.Id, crop.CroppedResult);
-                _vm.SelectedLore.ImageFile = file;
-                RefreshImage(_vm.SelectedLore);
-                _vm.MarkDirty("✦ 已裁剪并保存词条配图");
-            }
+            e.Handled = true;
+            CropAndSetLoreImage(imgPath);
+        }
+    }
+
+    private static bool TryGetDroppedImagePath(DragEventArgs e, out string? path)
+    {
+        path = null;
+        if (!e.Data.GetDataPresent(DataFormats.FileDrop)) return false;
+        if (e.Data.GetData(DataFormats.FileDrop) is not string[] files) return false;
+        string[] exts = [".png", ".jpg", ".jpeg", ".webp", ".bmp"];
+        path = files.FirstOrDefault(f =>
+            System.IO.File.Exists(f) &&
+            exts.Any(ext => f.EndsWith(ext, StringComparison.OrdinalIgnoreCase)));
+        return path is not null;
+    }
+
+    private void CropAndSetLoreImage(string imageFilePath)
+    {
+        if (_vm?.SelectedLore is null) return;
+        var crop = new ImageCropDialog(imageFilePath, defaultRatioTag: "4:3")
+        {
+            Owner = Window.GetWindow(this)
+        };
+        if (crop.ShowDialog() == true && crop.CroppedResult is not null)
+        {
+            var file = _vm.Storage.SaveCroppedImage(_vm.CurrentWorld.Id, crop.CroppedResult);
+            _vm.SelectedLore.ImageFile = file;
+            RefreshImage(_vm.SelectedLore);
+            _vm.MarkDirty(Loc.Tr("✦ 已裁剪并保存词条配图"));
         }
     }
 

@@ -119,7 +119,8 @@
                                     <Border x:Name="PortraitFrame" Width="184" Height="232" CornerRadius="12"
                                             BorderThickness="1.8" BorderBrush="{StaticResource GoldPrimaryBrush}"
                                             Background="#0D1428" ClipToBounds="True" Cursor="Hand"
-                                            MouseLeftButtonUp="UploadAvatar_Click" ToolTip="点击上传并裁剪立绘或头像">
+                                            AllowDrop="True" DragOver="PortraitFrame_DragOver" Drop="PortraitFrame_Drop"
+                                            MouseLeftButtonUp="UploadAvatar_Click" ToolTip="点击或直接拖拽图片到此处上传裁剪">
                                         <Grid>
                                             <StackPanel x:Name="PortraitPlaceholder" VerticalAlignment="Center" HorizontalAlignment="Center">
                                                 <TextBlock x:Name="PortraitInitial" Text="✦" FontFamily="{StaticResource FontDisplay}"

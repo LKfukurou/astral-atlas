@@ -432,11 +432,11 @@ public partial class SettingsView : UserControl
             Mouse.OverrideCursor = null;
 
             _vm.StatusMessage = Loc.F("✦ 已整库备份 {0} 个世界至 {1}", _vm.Worlds.Count, Path.GetFileName(dlg.FileName));
-            MessageBox.Show(
+            ExportFeedbackHelper.ShowExportSuccess(
+                owner,
+                dlg.FileName,
                 Loc.F("已将全部 {0} 个世界及其立绘、配图与地图完整打包至：\n{1}", _vm.Worlds.Count, dlg.FileName),
-                Loc.Tr("星图 · 整库导出成功"),
-                MessageBoxButton.OK,
-                MessageBoxImage.Information);
+                "星图 · 整库导出成功");
         }
         catch (Exception ex)
         {

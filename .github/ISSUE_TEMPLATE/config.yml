@@ -1,5 +1,11 @@
 blank_issues_enabled: true
 contact_links:
+  - name: 💬 社区讨论与作品交流 / GitHub Discussions
+    url: https://github.com/LKfukurou/astral-atlas/discussions
+    about: 使用问答、OC/世界观分享、舆图作品展示与开放式讨论 / Q&A, showcase your maps & worlds, and open discussions
+  - name: 🔒 安全漏洞私密报告 / Security Advisory
+    url: https://github.com/LKfukurou/astral-atlas/security/advisories/new
+    about: 请勿公开披露安全隐患，点击通过 GitHub 私密通道报告 / Report security vulnerabilities privately
   - name: 📖 阅读项目说明 / Read README
     url: https://github.com/LKfukurou/astral-atlas#readme
     about: 查看核心功能、安装说明与开源许可 / View features, install guide & licenses

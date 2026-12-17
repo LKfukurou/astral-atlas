@@ -7,6 +7,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Microsoft.Win32;
+using StarAtlas.Helpers;
 using StarAtlas.Models;
 using StarAtlas.Services;
 using StarAtlas.ViewModels;
@@ -2580,13 +2581,39 @@ public partial class MapStudioView : UserControl
         }
     }
 
+    // ==================== MAP STUDIO BETA PREVIEW GATE ====================
+    private void ChkAcceptMapBeta_Changed(object sender, RoutedEventArgs e)
+    {
+        bool ok = ChkAcceptMapBeta.IsChecked == true;
+        EnterMapBetaBtn.IsEnabled = ok;
+        EnterMapBetaBtn.Opacity = ok ? 1.0 : 0.45;
+    }
+
+    private void EnterMapBeta_Click(object sender, RoutedEventArgs e)
+    {
+        if (ChkAcceptMapBeta.IsChecked != true) return;
+        MapBetaOverlay.Visibility = Visibility.Collapsed;
+    }
+
+    private void CancelMapBeta_Click(object sender, RoutedEventArgs e)
+    {
+        if (_vm is not null)
+            _vm.ActiveSection = AppSection.Overview;
+    }
+
+    private void ShowMapBetaNotice_Click(object sender, RoutedEventArgs e)
+    {
+        MapBetaOverlay.Visibility = Visibility.Visible;
+        ChkAcceptMapBeta.IsChecked = true;
+    }
+
     // ==================== DUAL-TRACK ULTRA-HD EXPORT (TRUE SVG + 4x/6x/8x TILED PNG) ====================
     private void ExportMap_Click(object sender, RoutedEventArgs e)
     {
         if (_currentMap is null || _vm is null) return;
 
         var optDlg = new ExportOptionsDialog(
-            $"⤓ 极清导出地图 · {_currentMap.Name}",
+            Loc.F("⤓ 极清导出地图 · {0}", _currentMap.Name),
             ParchmentMap.LogicalWidth,
             ParchmentMap.LogicalHeight)
         {
@@ -2598,11 +2625,11 @@ public partial class MapStudioView : UserControl
         bool isSvg = optDlg.SelectedFormat == UltraHdExportFormat.Svg;
         var saveDlg = new SaveFileDialog
         {
-            Title = isSvg ? "导出真矢量手绘地图 (SVG)" : $"导出 {(int)optDlg.SelectedPngScale}x 超清手绘地图 (PNG)",
-            Filter = isSvg ? "真矢量 SVG 图像 (*.svg)|*.svg" : "超清无损 PNG 图片 (*.png)|*.png",
+            Title = isSvg ? Loc.Tr("导出真矢量手绘地图 (SVG)") : Loc.F("导出 {0}x 超清手绘地图 (PNG)", (int)optDlg.SelectedPngScale),
+            Filter = isSvg ? Loc.Tr("真矢量 SVG 图像 (*.svg)|*.svg") : Loc.Tr("超清无损 PNG 图片 (*.png)|*.png"),
             FileName = isSvg
-                ? $"{_currentMap.Name}_真矢量.svg"
-                : $"{_currentMap.Name}_{(int)optDlg.SelectedPngScale}x超清.png"
+                ? $"{_currentMap.Name}_Vector.svg"
+                : $"{_currentMap.Name}_{(int)optDlg.SelectedPngScale}x.png"
         };
 
         if (saveDlg.ShowDialog() != true) return;
@@ -2614,9 +2641,12 @@ public partial class MapStudioView : UserControl
             if (isSvg)
             {
                 ParchmentMapExportService.ExportSvg(_currentMap, _terrain, saveDlg.FileName);
-                _vm.StatusMessage = $"✦ 已导出真矢量地图：{System.IO.Path.GetFileName(saveDlg.FileName)}";
-                MessageBox.Show($"真矢量 SVG 地图已导出至：\n{saveDlg.FileName}\n\n（无论放大 10 倍还是 50 倍均保持刀刻级清晰！）",
-                    "星图 · 极清导出成功", MessageBoxButton.OK, MessageBoxImage.Information);
+                _vm.StatusMessage = Loc.F("✦ 已导出真矢量地图：{0}", System.IO.Path.GetFileName(saveDlg.FileName));
+                ExportFeedbackHelper.ShowExportSuccess(
+                    Window.GetWindow(this),
+                    saveDlg.FileName,
+                    Loc.F("真矢量 SVG 地图已导出至：\n{0}\n\n（无论放大 10 倍还是 50 倍均保持刀刻级清晰！）", saveDlg.FileName),
+                    "星图 · 极清导出成功");
             }
             else
             {
@@ -2624,14 +2654,17 @@ public partial class MapStudioView : UserControl
                 ParchmentMapExportService.ExportUltraHdPng(_currentMap, _terrain, saveDlg.FileName, scale);
                 int pw = (int)Math.Round(ParchmentMap.LogicalWidth * scale);
                 int ph = (int)Math.Round(ParchmentMap.LogicalHeight * scale);
-                _vm.StatusMessage = $"✦ 已导出 {(int)scale}x 超清地图（{pw}×{ph}）：{System.IO.Path.GetFileName(saveDlg.FileName)}";
-                MessageBox.Show($"{(int)scale}x 超清无损 PNG 地图（{pw} × {ph} px）已导出至：\n{saveDlg.FileName}",
-                    "星图 · 极清导出成功", MessageBoxButton.OK, MessageBoxImage.Information);
+                _vm.StatusMessage = Loc.F("✦ 已导出 {0}x 超清地图（{1}×{2}）：{3}", (int)scale, pw, ph, System.IO.Path.GetFileName(saveDlg.FileName));
+                ExportFeedbackHelper.ShowExportSuccess(
+                    Window.GetWindow(this),
+                    saveDlg.FileName,
+                    Loc.F("{0}x 超清无损 PNG 地图（{1} × {2} px）已导出至：\n{3}", (int)scale, pw, ph, saveDlg.FileName),
+                    "星图 · 极清导出成功");
             }
         }
         catch (Exception ex)
         {
-            MessageBox.Show($"导出失败：{ex.Message}", "导出错误", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(Loc.F("导出失败：{0}", ex.Message), Loc.Tr("导出错误"), MessageBoxButton.OK, MessageBoxImage.Error);
         }
         finally
         {

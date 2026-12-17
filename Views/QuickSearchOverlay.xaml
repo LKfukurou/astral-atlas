@@ -1,0 +1,116 @@
+<UserControl x:Class="StarAtlas.Views.QuickSearchOverlay"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Visibility="Collapsed">
+    <Grid Background="#AA060A15" MouseLeftButtonDown="Backdrop_MouseDown">
+        <Border x:Name="SearchCard" Width="620" MaxHeight="520"
+                VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,78,0,0"
+                Background="#10182E" BorderBrush="{StaticResource BorderGoldSoftBrush}"
+                BorderThickness="1.3" CornerRadius="16" Padding="18,16"
+                MouseLeftButtonDown="Card_MouseDown">
+            <Border.Effect>
+                <DropShadowEffect Color="#000000" BlurRadius="32" Opacity="0.72" ShadowDepth="10"/>
+            </Border.Effect>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Search input header -->
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="🔍" FontSize="16" VerticalAlignment="Center" Margin="4,0,10,0"/>
+                    <TextBox x:Name="QueryBox" Grid.Column="1" Style="{StaticResource AtlasTextBoxStyle}"
+                             FontSize="14.5" Padding="12,9"
+                             Tag="搜索当前世界中的角色、词条、编年事件、舆图或地点..."
+                             TextChanged="QueryBox_TextChanged"
+                             PreviewKeyDown="QueryBox_PreviewKeyDown"/>
+                    <Button Grid.Column="2" Content="Esc" Style="{StaticResource GhostButtonStyle}"
+                            Padding="10,5" FontSize="11" Margin="8,0,0,0" VerticalAlignment="Center"
+                            Click="Close_Click"/>
+                </Grid>
+
+                <!-- Result count bar -->
+                <DockPanel Grid.Row="1" Margin="4,10,4,8">
+                    <TextBlock x:Name="ResultCountText" DockPanel.Dock="Right" FontSize="11"
+                               Foreground="{StaticResource TextMutedBrush}"/>
+                    <TextBlock Text="✦ 星图全局速查（角色 / 词条 / 事件 / 舆图与地点）"
+                               FontSize="11.5" Foreground="{StaticResource GoldPrimaryBrush}"/>
+                </DockPanel>
+
+                <!-- Results list -->
+                <ListBox x:Name="ResultsList" Grid.Row="2" Background="Transparent" BorderThickness="0"
+                         MaxHeight="340" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         MouseDoubleClick="ResultsList_Activate"
+                         PreviewKeyDown="ResultsList_PreviewKeyDown">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            <Setter Property="Padding" Value="0"/>
+                            <Setter Property="Margin" Value="0,0,0,5"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <Border x:Name="Bd" Background="#141E38" BorderBrush="#213056"
+                                                BorderThickness="1" CornerRadius="9" Padding="12,8" Cursor="Hand">
+                                            <ContentPresenter/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Bd" Property="Background" Value="#1B294B"/>
+                                            </Trigger>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="Bd" Property="Background" Value="#21325C"/>
+                                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource GoldPrimaryBrush}"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid MouseLeftButtonUp="ResultItem_Click">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Background="#22D9B66B" CornerRadius="6" Padding="7,2"
+                                        VerticalAlignment="Center" Margin="0,0,10,0">
+                                    <TextBlock Text="{Binding TypeBadge}" FontSize="10.8" Foreground="{StaticResource GoldBrightBrush}"/>
+                                </Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Title}" FontSize="13.2" FontWeight="SemiBold"
+                                               TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{Binding Subtitle}" FontSize="11.2"
+                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                               TextTrimming="CharacterEllipsis"/>
+                                </StackPanel>
+                                <TextBlock Grid.Column="2" Text="↵" FontSize="13"
+                                           Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <TextBlock x:Name="EmptyHintText" Grid.Row="2" Visibility="Collapsed"
+                           Text="未找到匹配项，请尝试更换关键词。"
+                           FontSize="12.5" Foreground="{StaticResource TextMutedBrush}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,24"/>
+
+                <!-- Footer shortcuts -->
+                <TextBlock Grid.Row="3" Margin="4,10,4,0" FontSize="11" Foreground="{StaticResource TextMutedBrush}"
+                           Text="↑ / ↓ 选择 · Enter 立即跳转 · Esc 关闭"/>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

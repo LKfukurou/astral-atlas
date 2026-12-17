@@ -113,7 +113,11 @@ public partial class OverviewView : UserControl
         {
             _vm.Storage.ExportWorldToMarkdown(_vm.CurrentWorld, dlg.FileName);
             _vm.StatusMessage = Loc.F("✦ 已导出设定集：{0}", System.IO.Path.GetFileName(dlg.FileName));
-            MessageBox.Show(Loc.F("设定集已成功导出至：\n{0}", dlg.FileName), Loc.Tr("星图 · 导出成功"), MessageBoxButton.OK, MessageBoxImage.Information);
+            Helpers.ExportFeedbackHelper.ShowExportSuccess(
+                Window.GetWindow(this),
+                dlg.FileName,
+                Loc.F("设定集已成功导出至：\n{0}", dlg.FileName),
+                "星图 · 导出成功");
         }
     }
 
