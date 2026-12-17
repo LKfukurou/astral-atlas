@@ -50,10 +50,10 @@ public partial class MainWindow : Window
     private void ApplyLanguage()
     {
         LangToggleBtn.Content = _isEnglish ? "🌐 中文" : "🌐 EN";
-        LeftFooterTitle.Text = T("✦ 开源 · 纯离线创作工坊", "✦ Open-Source · Offline Studio");
+        LeftFooterTitle.Text = T("✦ 把脑海里的世界，绘成星图", "✦ Map the Worlds in Your Mind");
         LeftFooterDesc.Text = T(
-            "代码 MIT · 印章 CC BY-NC 4.0 · 创作归属权 100% 归您所有，零遥测不联网。",
-            "Code: MIT · Stamps: CC BY-NC 4.0 · 100% yours. Zero telemetry, fully offline.");
+            "代码 MIT · 印章 CC BY-NC 4.0 · 创作归属权 100% 归您所有。",
+            "Code: MIT · Stamps: CC BY-NC 4.0 · All works you create belong 100% to you.");
 
         Step1Label.Text = T("启程与安装配置", "Setup & Options");
         Step2Label.Text = T("镌刻星图程序", "Installing Files");
@@ -75,8 +75,8 @@ public partial class MainWindow : Window
         // Stage 1: Setup
         SetupHeadingText.Text = T("欢迎安装「星图 · AstralAtlas」", "Welcome to AstralAtlas");
         SetupSubtitleText.Text = T(
-            "开源离线世界观与 OC 创作工坊 · Beta 0.1 首个公开测试版（作者：LKfukurou）",
-            "Open-source offline worldbuilding & OC studio · Beta 0.1 Public Beta by LKfukurou");
+            "世界观与 OC 创作工坊 · Beta 0.1 公开测试版（作者：LKfukurou）",
+            "Worldbuilding & OC Creation Studio · Beta 0.1 Public Beta by LKfukurou");
         InstallDirTitleText.Text = T("安装目录（可自定义路径）", "Install Directory (Customizable)");
         NoAdminBadgeText.Text = T("无需管理员权限", "No Admin Required");
         BrowseBtn.Content = T("📁 浏览…", "📁 Browse…");

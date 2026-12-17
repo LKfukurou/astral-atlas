@@ -14,7 +14,7 @@
                 <StackPanel DockPanel.Dock="Top" Margin="8,0,8,18">
                     <TextBlock Text="⚙ 偏好与系统设置" FontFamily="{DynamicResource FontDisplay}" FontSize="18"
                                FontWeight="Bold" Foreground="{StaticResource GoldBrightBrush}"/>
-                    <TextBlock Text="语言、界面偏好、数据安全与开源声明" FontSize="11.5"
+                    <TextBlock Text="语言、界面偏好、数据存储与关于信息" FontSize="11.5"
                                Foreground="{StaticResource TextMutedBrush}" TextWrapping="Wrap" Margin="0,4,0,0"/>
                 </StackPanel>
 
@@ -40,7 +40,7 @@
                             Style="{StaticResource GhostButtonStyle}"
                             HorizontalContentAlignment="Left" Padding="12,9" FontSize="13" Margin="0,0,0,6"
                             Tag="Data" Click="SwitchTab_Click"/>
-                    <Button x:Name="TabAboutBtn" Content="📜 关于与开源声明"
+                    <Button x:Name="TabAboutBtn" Content="📜 关于与许可协议"
                             Style="{StaticResource GhostButtonStyle}"
                             HorizontalContentAlignment="Left" Padding="12,9" FontSize="13"
                             Tag="About" Click="SwitchTab_Click"/>
@@ -575,7 +575,7 @@
                                     </Border>
                                 </StackPanel>
 
-                                <TextBlock Text="专为世界观架构师与 OC 创作者打造的本地离线开源创作工坊"
+                                <TextBlock Text="把脑海里的世界，绘成星图 · 世界观与 OC 创作工坊"
                                            FontSize="13.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,12"/>
 
                                 <WrapPanel>
@@ -601,7 +601,7 @@
                             </StackPanel>
 
                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                <Button Content="⭐ GitHub 开源仓库 ↗" Style="{StaticResource GoldPrimaryButtonStyle}"
+                                <Button Content="⭐ GitHub 仓库 ↗" Style="{StaticResource GoldPrimaryButtonStyle}"
                                         MinWidth="176" Margin="0,0,0,8" Click="OpenGitHubRepo_Click"/>
                                 <Button Content="🐛 问题反馈与建议 ↗" Style="{StaticResource GhostButtonStyle}"
                                         MinWidth="176" Margin="0,0,0,8" Click="OpenGitHubIssues_Click"/>
@@ -614,7 +614,7 @@
                     <!-- Creator Ownership & Offline Privacy Notice -->
                     <Border Style="{StaticResource AtlasCardStyle}" BorderBrush="#5534D399" Margin="0,0,0,16">
                         <StackPanel>
-                            <TextBlock Text="🛡 创作者版权归属与纯离线隐私声明" Style="{StaticResource CardTitleStyle}"
+                            <TextBlock Text="🛡 创作者版权归属与本地隐私声明" Style="{StaticResource CardTitleStyle}"
                                        Foreground="#6EE7B7"/>
                             <TextBlock Text="1. 创作归属权 100% 归您所有：您使用「星图 · AstralAtlas」创作的所有世界观设定、角色档案、剧情文本、关系图谱、编年史、自绘舆图及导出的 SVG / PNG / Markdown / .atlas 文件，其完整知识产权与使用权（包括个人发布与商业使用）均 100% 归创作者本人所有，作者 LKfukurou 与本项目不主张任何权利。"
                                        FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}"

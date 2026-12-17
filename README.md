@@ -4,7 +4,7 @@
 
 # ✦ 星图 · AstralAtlas
 
-**专为世界观架构师与 OC 创作者打造的纯本地离线开源创作工坊**
+**把脑海里的世界，绘成星图 · 世界观与 OC 创作工坊**
 
 [简体中文](README.md) · [繁體中文](docs/README.zh-TW.md) · [English](docs/README.en.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md)
 
@@ -20,7 +20,7 @@
 
 ---
 
-**星图 · AstralAtlas** 是一款面向小说作者、OC 创作者与 TRPG 跑团主持人的 Windows 原生桌面工坊（基于 `.NET 10` & `WPF`，零第三方 NuGet 依赖）。它将**角色档案、动态人物关系网、世界观设定集、多历法横向时间轴、手绘牛皮纸舆图工坊**打通为一体，纯本地离线运行、零账号零遥测，内置 5 国语言即时热切换与完整示例世界 **「星海遗典」**。
+**星图 · AstralAtlas** 是一款面向小说作者、OC 创作者与 TRPG 跑团主持人的 Windows 原生桌面工坊（基于 `.NET 10` & `WPF`）。它将**角色档案、动态人物关系网、世界观设定集、多历法横向时间轴、手绘牛皮纸舆图工坊**打通为一体，内置 5 国语言即时切换与完整示例世界 **「星海遗典」**。
 
 > **当前版本说明**：`Beta 0.1` 为首个公开测试发行版，其中「手绘舆图工坊」标有 `Beta` 预览标识，画风与笔刷仍在持续迭代中。欢迎通过 [Issues](https://github.com/LKfukurou/astral-atlas/issues) 或 [Discussions](https://github.com/LKfukurou/astral-atlas/discussions) 反馈建议！
 
@@ -42,17 +42,23 @@
 
 ## 🖼 实机预览
 
-> 🚧 *实机界面截图正在整理中。将截图文件放入 `docs/images/` 目录后即可在此展示（推荐展示：星图总览、动态人物关系网、横向 IF 时间轴、手绘舆图探索模式、设置中心与多语言效果）。*
+> 以下界面均截取自软件内置示例世界 **「星海遗典 · 示例世界」**。
 
-<!-- 放入实机截图后取消下方注释即可直接生效：
-| 星图总览与多世界管理 | 动态物理人物关系网 |
+| 角色设定卡 · OC 档案 | 动态关系网 · 命运星轨 |
 | :---: | :---: |
-| ![Overview](docs/images/preview-overview.png) | ![Graph](docs/images/preview-graph.png) |
+| ![角色设定卡](docs/images/preview-character.png) | ![动态关系网](docs/images/preview-graph.png) |
+| 自由组合角色属性与背景故事，支持拖拽立绘裁切，一键导出高清 PNG / SVG 设定卡。 | 60 FPS 力导向星群梳理群像羁绊，自由拖拽布局并支持高清导图，复杂关系一目了然。 |
 
-| 横向编年史与 IF 分支线 | 手绘牛皮纸舆图工坊（Beta） |
+| 多分支时间轴 · 历史与 IF 线 | 世界观百科 · 设定沉淀与速查 |
 | :---: | :---: |
-| ![Timeline](docs/images/preview-timeline.png) | ![MapStudio](docs/images/preview-map.png) |
--->
+| ![横向编年史与 IF 分支轴](docs/images/preview-timeline.png) | ![世界观设定集](docs/images/preview-lore.png) |
+| 在同一画布上编排正史与平行分支，串联纪年历法、出场角色与世界命运转折。 | 按 7 大分类整理地理、势力与设定词条，随时按下 `Ctrl + K` 一秒速查直达。 |
+
+<p align="center">
+  <strong>古卷舆图工坊（Beta）</strong><br/>
+  结合地形笔刷与 76 枚手绘风地图印章，在羊皮纸上亲手绘制幻想大陆，并与世界观词条双向联动。<br/><br/>
+  <img src="docs/images/preview-map.png" alt="手绘牛皮纸舆图工坊（Beta）" width="88%" />
+</p>
 
 ---
 

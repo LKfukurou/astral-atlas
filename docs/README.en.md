@@ -4,7 +4,7 @@
 
 # ✦ AstralAtlas (星图)
 
-**An offline-first, open-source worldbuilding & original character (OC) studio for Windows**
+**Map the worlds in your mind · A Worldbuilding & Original Character (OC) Studio for Windows**
 
 [简体中文](../README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
@@ -18,7 +18,7 @@
 
 ---
 
-**AstralAtlas** is a native Windows desktop studio built with `.NET 10` and `WPF` (zero third-party NuGet dependencies) for novelists, OC creators, and tabletop RPG worldbuilders. It unifies **OC Character Sheets, a live physics Relationship Graph, Worldbuilding Codex, Multi-Calendar Branching Timeline, and a Hand-Drawn Parchment Cartography Studio** — 100% offline, zero accounts, zero telemetry, with instant 5-language switching.
+**AstralAtlas** is a native Windows desktop studio built with `.NET 10` and `WPF` for novelists, OC creators, and tabletop RPG worldbuilders. It unifies **OC Character Sheets, a live physics Relationship Graph, Worldbuilding Codex, Multi-Calendar Branching Timeline, and a Hand-Drawn Parchment Cartography Studio**, with instant 5-language switching and a built-in sample world.
 
 > **Beta 0.1 Notice**: This is the first public beta release. **Cartography Studio** carries a `Beta` preview badge while brushes, procedural generation, and art styles continue evolving. Feedback is warmly welcome via [Issues](https://github.com/LKfukurou/astral-atlas/issues) and [Discussions](https://github.com/LKfukurou/astral-atlas/discussions)!
 
@@ -35,6 +35,26 @@
 | **⟡ Chronicle Timeline** | Pan & zoom horizontal timeline, draggable event cards, parallel **IF Branches** forked from any event, and a **Multi-Nation Calendar Manager** with automatic era conversion & per-event overrides |
 | **🗺 Cartography Studio *(Beta)*** | Medieval parchment map engine, 76 embedded hand-drawn stamps, 60 FPS spray brushes, hydrological continent generator, **Edit / Explore dual modes**, faction territories, drill-down child maps, character avatars & wax-seal event pins (clean UI-free exports) |
 | **⚙ Settings & 5 Languages** | Instant hot-switching across **简体中文 / 繁體中文 / English / 日本語 / 한국어**, UI scaling (90%–120%), auto-save interval, default export format, independent data directory migration, and snapshot rollback |
+
+---
+
+## 🖼 Screenshots
+
+| OC Character Sheets | Live Physics Relationship Graph |
+| :---: | :---: |
+| ![Character Sheet](images/preview-character.png) | ![Relationship Graph](images/preview-graph.png) |
+| Build rich OC profiles with custom attributes, drag-and-drop portrait cropping, and high-res PNG / SVG card export. | Explore character bonds in a 60 FPS force-directed constellation with spotlight focus and crisp map export. |
+
+| Branching IF Timeline | Worldbuilding Codex & Quick Search |
+| :---: | :---: |
+| ![Branching Timeline](images/preview-timeline.png) | ![Worldbuilding Codex](images/preview-lore.png) |
+| Map canon history alongside parallel IF branches with multi-nation calendars and character/location links. | Organize factions, races, lore, and geography across 7 categories — jump anywhere instantly via `Ctrl + K`. |
+
+<p align="center">
+  <strong>Hand-Drawn Parchment Cartography Studio (Beta)</strong><br/>
+  Paint fantasy continents with terrain brushes and 76 hand-drawn stamps, linked directly to your worldbuilding codex.<br/><br/>
+  <img src="images/preview-map.png" alt="Cartography Studio (Beta)" width="88%" />
+</p>
 
 ---
 
