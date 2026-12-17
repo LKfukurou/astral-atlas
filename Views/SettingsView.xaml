@@ -1,0 +1,693 @@
+<UserControl x:Class="StarAtlas.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:helpers="clr-namespace:StarAtlas.Helpers">
+    <Grid Background="{StaticResource BgBaseBrush}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ==================== LEFT SETTINGS SUB-NAVIGATION ==================== -->
+        <Border Grid.Column="0" Background="#0D1428" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,0,1,0">
+            <DockPanel Margin="12,20,12,16">
+                <StackPanel DockPanel.Dock="Top" Margin="8,0,8,18">
+                    <TextBlock Text="⚙ 偏好与系统设置" FontFamily="{DynamicResource FontDisplay}" FontSize="18"
+                               FontWeight="Bold" Foreground="{StaticResource GoldBrightBrush}"/>
+                    <TextBlock Text="语言、界面偏好、数据安全与开源声明" FontSize="11.5"
+                               Foreground="{StaticResource TextMutedBrush}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                </StackPanel>
+
+                <!-- Bottom Reset Button -->
+                <StackPanel DockPanel.Dock="Bottom">
+                    <Border Height="1" Background="{StaticResource BorderSubtleBrush}" Margin="4,0,4,12"/>
+                    <Button Content="↩ 恢复默认偏好设置" Style="{StaticResource GhostButtonStyle}"
+                            HorizontalContentAlignment="Left" Padding="10,7" FontSize="11.5"
+                            ToolTip="仅重置界面缩放、保存间隔与默认偏好，不会删除任何世界观数据"
+                            Click="ResetPreferences_Click"/>
+                </StackPanel>
+
+                <StackPanel>
+                    <Button x:Name="TabGeneralBtn" Content="🌐 语言与外观"
+                            Style="{StaticResource GoldPrimaryButtonStyle}"
+                            HorizontalContentAlignment="Left" Padding="12,9" FontSize="13" Margin="0,0,0,6"
+                            Tag="General" Click="SwitchTab_Click"/>
+                    <Button x:Name="TabWorkflowBtn" Content="✦ 创作与导出偏好"
+                            Style="{StaticResource GhostButtonStyle}"
+                            HorizontalContentAlignment="Left" Padding="12,9" FontSize="13" Margin="0,0,0,6"
+                            Tag="Workflow" Click="SwitchTab_Click"/>
+                    <Button x:Name="TabDataBtn" Content="🛡 数据存储与 .atlas"
+                            Style="{StaticResource GhostButtonStyle}"
+                            HorizontalContentAlignment="Left" Padding="12,9" FontSize="13" Margin="0,0,0,6"
+                            Tag="Data" Click="SwitchTab_Click"/>
+                    <Button x:Name="TabAboutBtn" Content="📜 关于与开源声明"
+                            Style="{StaticResource GhostButtonStyle}"
+                            HorizontalContentAlignment="Left" Padding="12,9" FontSize="13"
+                            Tag="About" Click="SwitchTab_Click"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- ==================== RIGHT CONTENT PANELS ==================== -->
+        <Grid Grid.Column="1">
+            <!-- ==================== TAB 1: LANGUAGE & APPEARANCE ==================== -->
+            <ScrollViewer x:Name="PanelGeneral" VerticalScrollBarVisibility="Auto" Padding="32,24,32,36">
+                <StackPanel MaxWidth="860">
+                    <TextBlock Text="🌐 语言与外观" Style="{StaticResource SectionHeadingStyle}" Margin="0,0,0,4"/>
+                    <TextBlock Text="切换界面语言即时生效且绝不改动您的世界观内容；支持界面缩放与启动默认模块配置。"
+                               FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,20"/>
+
+                    <!-- Language Selector Card -->
+                    <Border Style="{StaticResource AtlasCardStyle}" Margin="0,0,0,16">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,12">
+                                <Border DockPanel.Dock="Right" Background="#24D9B66B" BorderBrush="{StaticResource BorderGoldSoftBrush}"
+                                        BorderThickness="1" CornerRadius="10" Padding="9,3" VerticalAlignment="Center">
+                                    <TextBlock Text="即时生效 · 5 语种精校" FontSize="11" Foreground="{StaticResource GoldBrightBrush}"/>
+                                </Border>
+                                <StackPanel>
+                                    <TextBlock Text="✦ 界面显示语言" Style="{StaticResource CardTitleStyle}" Margin="0"/>
+                                    <TextBlock Text="已针对世界观设定、OC 角色卡、关系图谱与古卷舆图进行领域术语校对"
+                                               FontSize="11.5" Foreground="{StaticResource TextMutedBrush}" Margin="0,3,0,0"/>
+                                </StackPanel>
+                            </DockPanel>
+
+                            <UniformGrid Columns="3" Margin="0,2,0,0">
+                                <Button x:Name="LangZhCnBtn" Tag="zh-CN" Click="SelectLanguage_Click"
+                                        Style="{StaticResource GhostButtonStyle}" Margin="0,0,8,8" Padding="14,12"
+                                        HorizontalContentAlignment="Left" helpers:UiLocalizer.Skip="True">
+                                    <StackPanel>
+                                        <TextBlock Text="简体中文" FontSize="14.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                                        <TextBlock Text="Simplified Chinese · zh-CN" FontSize="11" Foreground="{StaticResource TextMutedBrush}" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <Button x:Name="LangZhTwBtn" Tag="zh-TW" Click="SelectLanguage_Click"
+                                        Style="{StaticResource GhostButtonStyle}" Margin="0,0,8,8" Padding="14,12"
+                                        HorizontalContentAlignment="Left" helpers:UiLocalizer.Skip="True">
+                                    <StackPanel>
+                                        <TextBlock Text="繁體中文" FontSize="14.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                                        <TextBlock Text="Traditional Chinese · zh-TW" FontSize="11" Foreground="{StaticResource TextMutedBrush}" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <Button x:Name="LangEnUsBtn" Tag="en-US" Click="SelectLanguage_Click"
+                                        Style="{StaticResource GhostButtonStyle}" Margin="0,0,0,8" Padding="14,12"
+                                        HorizontalContentAlignment="Left" helpers:UiLocalizer.Skip="True">
+                                    <StackPanel>
+                                        <TextBlock Text="English" FontSize="14.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                                        <TextBlock Text="English · en-US" FontSize="11" Foreground="{StaticResource TextMutedBrush}" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <Button x:Name="LangJaJpBtn" Tag="ja-JP" Click="SelectLanguage_Click"
+                                        Style="{StaticResource GhostButtonStyle}" Margin="0,0,8,0" Padding="14,12"
+                                        HorizontalContentAlignment="Left" helpers:UiLocalizer.Skip="True">
+                                    <StackPanel>
+                                        <TextBlock Text="日本語" FontSize="14.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                                        <TextBlock Text="Japanese · ja-JP" FontSize="11" Foreground="{StaticResource TextMutedBrush}" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <Button x:Name="LangKoKrBtn" Tag="ko-KR" Click="SelectLanguage_Click"
+                                        Style="{StaticResource GhostButtonStyle}" Margin="0,0,8,0" Padding="14,12"
+                                        HorizontalContentAlignment="Left" helpers:UiLocalizer.Skip="True">
+                                    <StackPanel>
+                                        <TextBlock Text="한국어" FontSize="14.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                                        <TextBlock Text="Korean · ko-KR" FontSize="11" Foreground="{StaticResource TextMutedBrush}" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Button>
+                            </UniformGrid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- UI Scale & Startup Page Card -->
+                    <Border Style="{StaticResource AtlasCardStyle}" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="✦ 界面缩放与启动行为" Style="{StaticResource CardTitleStyle}"/>
+
+                            <!-- UI Scale Row -->
+                            <Grid Margin="0,4,0,16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,20,0" VerticalAlignment="Center">
+                                    <TextBlock Text="全局界面缩放比例" FontSize="13.5" FontWeight="SemiBold"/>
+                                    <TextBlock Text="适配不同分辨率屏幕，调大比例可显著提升长时间阅读与写作舒适度"
+                                               FontSize="11.5" Foreground="{StaticResource TextMutedBrush}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button x:Name="Scale90Btn" Content="90%" Tag="0.9" Style="{StaticResource GhostButtonStyle}"
+                                            Padding="12,6" Margin="0,0,6,0" Click="SelectUiScale_Click" helpers:UiLocalizer.Skip="True"/>
+                                    <Button x:Name="Scale100Btn" Content="100%" Tag="1.0" Style="{StaticResource GhostButtonStyle}"
+                                            Padding="12,6" Margin="0,0,6,0" Click="SelectUiScale_Click" helpers:UiLocalizer.Skip="True"/>
+                                    <Button x:Name="Scale110Btn" Content="110%" Tag="1.1" Style="{StaticResource GhostButtonStyle}"
+                                            Padding="12,6" Margin="0,0,6,0" Click="SelectUiScale_Click" helpers:UiLocalizer.Skip="True"/>
+                                    <Button x:Name="Scale120Btn" Content="120%" Tag="1.2" Style="{StaticResource GhostButtonStyle}"
+                                            Padding="12,6" Click="SelectUiScale_Click" helpers:UiLocalizer.Skip="True"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <Border Height="1" Background="{StaticResource BorderSubtleBrush}" Margin="0,0,0,14"/>
+
+                            <!-- Default Startup Page Row -->
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="230"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,20,0" VerticalAlignment="Center">
+                                    <TextBlock Text="启动时默认进入模块" FontSize="13.5" FontWeight="SemiBold"/>
+                                    <TextBlock Text="选择打开星图后首先展示的工作区，或自动回到上次离开时的模块"
+                                               FontSize="11.5" Foreground="{StaticResource TextMutedBrush}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                                <ComboBox x:Name="StartupSectionCombo" Grid.Column="1"
+                                          Style="{StaticResource AtlasComboBoxStyle}"
+                                          DisplayMemberPath="Label" SelectedValuePath="Key"
+                                          SelectionChanged="StartupSection_Changed"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Onboarding & Help Card -->
+                    <Border Style="{StaticResource AtlasCardStyle}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,18,0" VerticalAlignment="Center">
+                                <TextBlock Text="📖 交互式新手导览" FontSize="14" FontWeight="SemiBold"
+                                           Foreground="{StaticResource GoldBrightBrush}"/>
+                                <TextBlock Text="随时重新浏览 8 步星图功能指引（涵盖多世界管理、关系网手势、历法时间轴与手绘舆图联动）"
+                                           FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"
+                                           TextWrapping="Wrap" Margin="0,4,0,0"/>
+                            </StackPanel>
+                            <Button Grid.Column="1" Content="📖 重新观看新手引导"
+                                    Style="{StaticResource GhostButtonStyle}"
+                                    Padding="16,8" VerticalAlignment="Center" Click="ReplayOnboarding_Click"/>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ==================== TAB 2: CREATION & EXPORT PREFERENCES ==================== -->
+            <ScrollViewer x:Name="PanelWorkflow" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" Padding="32,24,32,36">
+                <StackPanel MaxWidth="860">
+                    <TextBlock Text="✦ 创作与导出偏好" Style="{StaticResource SectionHeadingStyle}" Margin="0,0,0,4"/>
+                    <TextBlock Text="集中管理自动保存、历史快照策略、安全删除确认、极清导出默认倍率与手绘舆图默认参数。"
+                               FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,20"/>
+
+                    <!-- Auto-Save & Safety Card -->
+                    <Border Style="{StaticResource AtlasCardStyle}" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="💾 自动保存与安全保护" Style="{StaticResource CardTitleStyle}"/>
+
+                            <Grid Margin="0,4,0,14">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,20,0">
+                                    <TextBlock Text="启用编辑时自动保存" FontSize="13.5" FontWeight="SemiBold"/>
+                                    <TextBlock Text="关闭后仅在点击顶栏「保存」、按 Ctrl+S 或关闭软件时写入磁盘"
+                                               FontSize="11.5" Foreground="{StaticResource TextMutedBrush}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                                <CheckBox x:Name="AutoSaveEnabledCheck" Grid.Column="1" Content="已开启"
+                                          VerticalAlignment="Center" Foreground="{StaticResource TextPrimaryBrush}"
+                                          Click="AutoSaveSetting_Changed"/>
+                            </Grid>
+
+                            <Grid Margin="0,0,0,14">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="220"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,20,0" VerticalAlignment="Center">
+                                    <TextBlock Text="自动保存触发延迟" FontSize="13.5" FontWeight="SemiBold"/>
+                                    <TextBlock Text="停止输入后等待多久自动落盘，短延迟更安心，长延迟减少磁盘写入"
+                                               FontSize="11.5" Foreground="{StaticResource TextMutedBrush}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                                <ComboBox x:Name="AutoSaveDelayCombo" Grid.Column="1"
+                                          Style="{StaticResource AtlasComboBoxStyle}"
+                                          DisplayMemberPath="Label" SelectedValuePath="Key"
+                                          SelectionChanged="AutoSaveDelay_Changed"/>
+                            </Grid>
+
+                            <Grid Margin="0,0,0,14">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="220"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,20,0" VerticalAlignment="Center">
+                                    <TextBlock Text="自动历史快照保留上限" FontSize="13.5" FontWeight="SemiBold"/>
+                                    <TextBlock Text="每个世界自动滚动保存的快照数量（手动快照与版本升级快照始终永久留存）"
+                                               FontSize="11.5" Foreground="{StaticResource TextMutedBrush}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                                <ComboBox x:Name="BackupRetentionCombo" Grid.Column="1"
+                                          Style="{StaticResource AtlasComboBoxStyle}"
+                                          DisplayMemberPath="Label" SelectedValuePath="Key"
+                                          SelectionChanged="BackupRetention_Changed"/>
+                            </Grid>
+
+                            <Border Height="1" Background="{StaticResource BorderSubtleBrush}" Margin="0,0,0,14"/>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,20,0">
+                                    <TextBlock Text="删除条目时弹出二次确认" FontSize="13.5" FontWeight="SemiBold"/>
+                                    <TextBlock Text="删除角色、设定词条、编年事件或舆图前弹窗确认，防止误删（删除整个世界始终要求确认）"
+                                               FontSize="11.5" Foreground="{StaticResource TextMutedBrush}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                                <CheckBox x:Name="ConfirmDeleteCheck" Grid.Column="1" Content="启用确认"
+                                          VerticalAlignment="Center" Foreground="{StaticResource TextPrimaryBrush}"
+                                          Click="ConfirmDelete_Changed"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Export & Map Studio Defaults Card -->
+                    <Border Style="{StaticResource AtlasCardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="⤓ 极清导出与手绘舆图默认参数" Style="{StaticResource CardTitleStyle}"/>
+
+                            <Grid Margin="0,4,0,14">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="240"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,20,0" VerticalAlignment="Center">
+                                    <TextBlock Text="默认极清导出格式" FontSize="13.5" FontWeight="SemiBold"/>
+                                    <TextBlock Text="导出手绘地图、角色卡与人物关系图谱时的默认首选格式"
+                                               FontSize="11.5" Foreground="{StaticResource TextMutedBrush}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                                <ComboBox x:Name="DefaultExportCombo" Grid.Column="1"
+                                          Style="{StaticResource AtlasComboBoxStyle}"
+                                          DisplayMemberPath="Label" SelectedValuePath="Key"
+                                          SelectionChanged="DefaultExport_Changed"/>
+                            </Grid>
+
+                            <Border Height="1" Background="{StaticResource BorderSubtleBrush}" Margin="0,0,0,14"/>
+
+                            <Grid Margin="0,0,0,14">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="240"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,20,0" VerticalAlignment="Center">
+                                    <TextBlock Text="新建舆图默认生态丰度" FontSize="13.5" FontWeight="SemiBold"/>
+                                    <TextBlock Text="决定新建或一键随机生成中世纪古卷大陆时的山脉连绵度与林海密度"
+                                               FontSize="11.5" Foreground="{StaticResource TextMutedBrush}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                                <ComboBox x:Name="DefaultMapDensityCombo" Grid.Column="1"
+                                          Style="{StaticResource AtlasComboBoxStyle}"
+                                          DisplayMemberPath="Label" SelectedValuePath="Key"
+                                          SelectionChanged="DefaultMapDensity_Changed"/>
+                            </Grid>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,20,0">
+                                    <TextBlock Text="手绘河流与商道默认开启自然蜿蜒" FontSize="13.5" FontWeight="SemiBold"/>
+                                    <TextBlock Text="开启后只需点击 2～3 个控制点即可自动生成自然曲折的古卷河道与商路"
+                                               FontSize="11.5" Foreground="{StaticResource TextMutedBrush}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                                <CheckBox x:Name="DefaultMapMeanderCheck" Grid.Column="1" Content="默认开启"
+                                          VerticalAlignment="Center" Foreground="{StaticResource TextPrimaryBrush}"
+                                          Click="DefaultMapMeander_Changed"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ==================== TAB 3: DATA STORAGE, .atlas ARCHIVE & SNAPSHOTS ==================== -->
+            <ScrollViewer x:Name="PanelData" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" Padding="32,24,32,36">
+                <StackPanel MaxWidth="860">
+                    <DockPanel Margin="0,0,0,4">
+                        <Border DockPanel.Dock="Right" Background="#2634D399" BorderBrush="#8034D399"
+                                BorderThickness="1" CornerRadius="8" Padding="10,3" VerticalAlignment="Center">
+                            <TextBlock x:Name="DataVersionBadgeText" Text="Beta 0.1 · Schema v3"
+                                       FontSize="11" Foreground="#6EE7B7" helpers:UiLocalizer.Skip="True"/>
+                        </Border>
+                        <TextBlock Text="🛡 数据存储、快照与 .atlas 归档" Style="{StaticResource SectionHeadingStyle}"/>
+                    </DockPanel>
+                    <TextBlock Text="程序与数据已彻底分离：覆盖更新或安装新版星图时，您的全部世界、角色立绘与手绘舆图自动无损继承。"
+                               FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,20"/>
+
+                    <!-- .atlas Archive Quick Actions -->
+                    <Border Style="{StaticResource AtlasCardStyle}" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="📦 .atlas 专属世界档案包" Style="{StaticResource CardTitleStyle}"/>
+
+                            <Grid Margin="0,2,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Text="一键导出当前世界（.atlas）" FontSize="13.5" FontWeight="SemiBold"
+                                               Foreground="{StaticResource GoldBrightBrush}"/>
+                                    <TextBlock x:Name="CurrentWorldExportDesc" FontSize="11.8"
+                                               Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                </StackPanel>
+                                <Button Grid.Column="1" Content="导出当前世界 .atlas"
+                                        Style="{StaticResource GoldPrimaryButtonStyle}"
+                                        VerticalAlignment="Center" Padding="14,7" Click="ExportCurrentWorld_Click"/>
+                            </Grid>
+
+                            <Border Height="1" Background="{StaticResource BorderSubtleBrush}" Margin="0,0,0,12"/>
+
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Text="整库全量备份与档案导入" FontSize="13.5" FontWeight="SemiBold"/>
+                                    <TextBlock x:Name="AllWorldsExportDesc" FontSize="11.8"
+                                               Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button Content="整库打包 .atlas" Style="{StaticResource GhostButtonStyle}"
+                                            Padding="12,7" Margin="0,0,8,0" Click="ExportAllWorlds_Click"/>
+                                    <Button Content="📥 选择 .atlas 导入" Style="{StaticResource GhostButtonStyle}"
+                                            Padding="12,7" Click="ImportAtlas_Click"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <Border Height="1" Background="{StaticResource BorderSubtleBrush}" Margin="0,0,0,12"/>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,16,0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="🔗 Windows 文件关联（双击 .atlas 直接用星图打开）" FontSize="13" FontWeight="SemiBold"/>
+                                        <Border x:Name="AssocStatusBadge" Background="#2634D399" CornerRadius="8"
+                                                Padding="8,1" Margin="10,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock x:Name="AssocStatusText" Text="未关联" FontSize="10.5" Foreground="#6EE7B7"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <TextBlock Text="仅写入当前用户配置（无需管理员权限），关联后系统中的 .atlas 文件支持双击直接导入。"
+                                               FontSize="11.5" Foreground="{StaticResource TextMutedBrush}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                </StackPanel>
+                                <Button x:Name="ToggleAssocBtn" Grid.Column="1" Content="一键关联 .atlas"
+                                        Style="{StaticResource GhostButtonStyle}" VerticalAlignment="Center"
+                                        Padding="14,7" Click="ToggleAssociation_Click"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Data Directory & Legacy Migration -->
+                    <Border Style="{StaticResource AtlasCardStyle}" Margin="0,0,0,16">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,8">
+                                <Border DockPanel.Dock="Right" Background="#246E8EFB" BorderBrush="#666E8EFB"
+                                        BorderThickness="1" CornerRadius="8" Padding="9,2" VerticalAlignment="Center">
+                                    <TextBlock x:Name="DirModeText" Text="默认独立用户目录（更新安全）"
+                                               FontSize="11" Foreground="#A5B8FF"/>
+                                </Border>
+                                <TextBlock Text="📂 当前独立数据目录" Style="{StaticResource CardTitleStyle}" Margin="0"/>
+                            </DockPanel>
+
+                            <TextBox x:Name="DataDirBox" Style="{StaticResource AtlasTextBoxStyle}"
+                                     IsReadOnly="True" FontSize="12" Margin="0,0,0,12"/>
+
+                            <WrapPanel Margin="0,0,0,12">
+                                <Button Content="📂 在资源管理器中打开" Style="{StaticResource GhostButtonStyle}"
+                                        Padding="12,7" Margin="0,0,8,6" Click="OpenDataDir_Click"/>
+                                <Button Content="🔄 更改数据目录（自动迁移）" Style="{StaticResource GoldPrimaryButtonStyle}"
+                                        Padding="12,7" Margin="0,0,8,6" Click="ChangeDataDir_Click"/>
+                                <Button x:Name="ResetDefaultDirBtn" Content="↩ 恢复默认独立目录"
+                                        Style="{StaticResource GhostButtonStyle}" Padding="12,7" Margin="0,0,8,6"
+                                        Click="ResetDefaultDir_Click"/>
+                                <Button Content="📥 从旧版程序目录扫描迁移历史世界" Style="{StaticResource GhostButtonStyle}"
+                                        Padding="12,7" Margin="0,0,0,6" Click="MigrateLegacyDir_Click"/>
+                            </WrapPanel>
+
+                            <Border x:Name="UpgradeLogPanel" Visibility="Collapsed"
+                                    Background="#0D1528" BorderBrush="#263B68" BorderThickness="1"
+                                    CornerRadius="8" Padding="12,9">
+                                <StackPanel>
+                                    <TextBlock Text="本次启动升级与迁移记录：" FontSize="11.5" FontWeight="SemiBold"
+                                               Foreground="{StaticResource GoldBrightBrush}"/>
+                                    <TextBlock x:Name="UpgradeLogText" FontSize="11.5"
+                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                               TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- World Snapshots & Rollback -->
+                    <Border Style="{StaticResource AtlasCardStyle}">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,10">
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                    <Button Content="📸 立即创建安全快照" Style="{StaticResource GoldPrimaryButtonStyle}"
+                                            Padding="12,6" FontSize="12" Margin="0,0,8,0" Click="CreateSnapshot_Click"/>
+                                    <Button Content="📂 打开快照目录" Style="{StaticResource GhostButtonStyle}"
+                                            Padding="12,6" FontSize="12" Click="OpenBackupsDir_Click"/>
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock x:Name="BackupWorldTitle" Text="当前世界历史快照"
+                                               Style="{StaticResource CardTitleStyle}" Margin="0"/>
+                                    <TextBlock Text="编辑期间自动滚动保存快照；执行回滚前会自动先留存一份回滚前安全备份。"
+                                               FontSize="11.5" Foreground="{StaticResource TextMutedBrush}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </DockPanel>
+
+                            <Border Background="#0B1122" BorderBrush="{StaticResource BorderSubtleBrush}"
+                                    BorderThickness="1" CornerRadius="10" Height="210" Padding="6">
+                                <Grid>
+                                    <ListBox x:Name="BackupsList" Background="Transparent" BorderThickness="0"
+                                             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                        <ListBox.ItemContainerStyle>
+                                            <Style TargetType="ListBoxItem">
+                                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                                <Setter Property="Padding" Value="0"/>
+                                                <Setter Property="Margin" Value="0,0,0,4"/>
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="ListBoxItem">
+                                                            <Border x:Name="Bd" Background="#121B33" BorderBrush="#1F2C50"
+                                                                    BorderThickness="1" CornerRadius="8" Padding="12,8" Cursor="Hand">
+                                                                <ContentPresenter/>
+                                                            </Border>
+                                                            <ControlTemplate.Triggers>
+                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                    <Setter TargetName="Bd" Property="Background" Value="#1A2748"/>
+                                                                </Trigger>
+                                                                <Trigger Property="IsSelected" Value="True">
+                                                                    <Setter TargetName="Bd" Property="Background" Value="#213158"/>
+                                                                    <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource GoldPrimaryBrush}"/>
+                                                                </Trigger>
+                                                            </ControlTemplate.Triggers>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </ListBox.ItemContainerStyle>
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <Border Background="#24D9B66B" CornerRadius="6" Padding="8,2"
+                                                            VerticalAlignment="Center" Margin="0,0,10,0">
+                                                        <TextBlock Text="{Binding KindLabel, Converter={StaticResource LocText}}"
+                                                                   FontSize="11" Foreground="{StaticResource GoldBrightBrush}"/>
+                                                    </Border>
+                                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding TimestampDisplay}" FontSize="12.5" FontWeight="SemiBold"/>
+                                                        <TextBlock Text="{Binding FileName}" FontSize="11"
+                                                                   Foreground="{StaticResource TextMutedBrush}" TextTrimming="CharacterEllipsis"/>
+                                                    </StackPanel>
+                                                    <TextBlock Grid.Column="2" Text="{Binding SizeDisplay}" FontSize="11.5"
+                                                               Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+
+                                    <TextBlock x:Name="EmptyBackupsHint" Visibility="Collapsed"
+                                               Text="当前世界尚无历史快照，点击上方「📸 立即创建安全快照」即可保存首个还原点。"
+                                               FontSize="12" Foreground="{StaticResource TextMutedBrush}"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                                </Grid>
+                            </Border>
+
+                            <DockPanel Margin="0,12,0,0">
+                                <Button DockPanel.Dock="Right" Content="⏪ 恢复选中的历史快照"
+                                        Style="{StaticResource GhostButtonStyle}" Padding="14,7" FontSize="12"
+                                        Click="RestoreSnapshot_Click"/>
+                                <TextBlock x:Name="DataFooterHint" FontSize="11.5" Foreground="{StaticResource TextMutedBrush}"
+                                           VerticalAlignment="Center"/>
+                            </DockPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ==================== TAB 4: ABOUT, AUTHOR & OPEN-SOURCE LICENSES ==================== -->
+            <ScrollViewer x:Name="PanelAbout" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" Padding="32,24,32,36">
+                <StackPanel MaxWidth="860">
+                    <!-- Hero Brand & Author Card -->
+                    <Border CornerRadius="16" Padding="26,22" Margin="0,0,0,16"
+                            BorderBrush="{StaticResource BorderGoldSoftBrush}" BorderThickness="1.2">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#1B284C" Offset="0"/>
+                                <GradientStop Color="#111932" Offset="0.6"/>
+                                <GradientStop Color="#0D1326" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Margin="0,0,20,0">
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                    <TextBlock Text="✦" FontSize="24" Foreground="{StaticResource GoldBrightBrush}"
+                                               VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                    <TextBlock Text="星图 · AstralAtlas" FontFamily="{DynamicResource FontDisplay}"
+                                               FontSize="24" FontWeight="Bold" Foreground="{StaticResource GoldBrightBrush}"
+                                               VerticalAlignment="Center" helpers:UiLocalizer.Skip="True"/>
+                                    <Border Background="#2634D399" BorderBrush="#8034D399" BorderThickness="1"
+                                            CornerRadius="10" Padding="10,2" Margin="12,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock x:Name="AboutVersionBadge" Text="Beta 0.1 · Schema v3"
+                                                   FontSize="11" Foreground="#6EE7B7" helpers:UiLocalizer.Skip="True"/>
+                                    </Border>
+                                </StackPanel>
+
+                                <TextBlock Text="专为世界观架构师与 OC 创作者打造的本地离线开源创作工坊"
+                                           FontSize="13.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,12"/>
+
+                                <WrapPanel>
+                                    <Border Background="#22D9B66B" BorderBrush="{StaticResource BorderGoldSoftBrush}"
+                                            BorderThickness="1" CornerRadius="8" Padding="11,5" Margin="0,0,8,6">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="作者：" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                            <TextBlock Text="LKfukurou" FontSize="12.5" FontWeight="Bold"
+                                                       Foreground="{StaticResource GoldBrightBrush}" helpers:UiLocalizer.Skip="True"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Background="#1B2848" BorderBrush="{StaticResource BorderSubtleBrush}"
+                                            BorderThickness="1" CornerRadius="8" Padding="11,5" Margin="0,0,8,6"
+                                            helpers:UiLocalizer.Skip="True">
+                                        <TextBlock Text="Code: MIT License" FontSize="12" Foreground="#A5B8FF"/>
+                                    </Border>
+                                    <Border Background="#1B2848" BorderBrush="{StaticResource BorderSubtleBrush}"
+                                            BorderThickness="1" CornerRadius="8" Padding="11,5" Margin="0,0,0,6"
+                                            helpers:UiLocalizer.Skip="True">
+                                        <TextBlock Text="Map Stamps: CC BY-NC 4.0" FontSize="12" Foreground="#6EE7B7"/>
+                                    </Border>
+                                </WrapPanel>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <Button Content="⭐ GitHub 开源仓库 ↗" Style="{StaticResource GoldPrimaryButtonStyle}"
+                                        MinWidth="176" Margin="0,0,0,8" Click="OpenGitHubRepo_Click"/>
+                                <Button Content="🐛 问题反馈与建议 ↗" Style="{StaticResource GhostButtonStyle}"
+                                        MinWidth="176" Margin="0,0,0,8" Click="OpenGitHubIssues_Click"/>
+                                <Button Content="👤 作者主页 (LKfukurou) ↗" Style="{StaticResource GhostButtonStyle}"
+                                        MinWidth="176" Click="OpenAuthorProfile_Click"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Creator Ownership & Offline Privacy Notice -->
+                    <Border Style="{StaticResource AtlasCardStyle}" BorderBrush="#5534D399" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="🛡 创作者版权归属与纯离线隐私声明" Style="{StaticResource CardTitleStyle}"
+                                       Foreground="#6EE7B7"/>
+                            <TextBlock Text="1. 创作归属权 100% 归您所有：您使用「星图 · AstralAtlas」创作的所有世界观设定、角色档案、剧情文本、关系图谱、编年史、自绘舆图及导出的 SVG / PNG / Markdown / .atlas 文件，其完整知识产权与使用权（包括个人发布与商业使用）均 100% 归创作者本人所有，作者 LKfukurou 与本项目不主张任何权利。"
+                                       FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}"
+                                       TextWrapping="Wrap" LineHeight="20" Margin="0,0,0,8"/>
+                            <TextBlock Text="2. 纯本地离线与零遥测隐私保护：本软件 100% 在本地离线运行，不含账号系统、不含广告、不内置任何遥测或统计代码，绝不收集、分析或上传您的任何创作内容与系统信息（仅在您主动点击 GitHub 链接时调用系统默认浏览器）。"
+                                       FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}"
+                                       TextWrapping="Wrap" LineHeight="20"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Dual License Card -->
+                    <Border Style="{StaticResource AtlasCardStyle}" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="⚖ 双轨开源与素材许可协议" Style="{StaticResource CardTitleStyle}"/>
+
+                            <Grid Margin="0,4,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Border Grid.Column="0" Background="#0F172D" BorderBrush="#263963"
+                                        BorderThickness="1" CornerRadius="10" Padding="14,12">
+                                    <StackPanel>
+                                        <TextBlock Text="💻 源代码许可：MIT License" FontSize="13.5" FontWeight="SemiBold"
+                                                   Foreground="{StaticResource GoldBrightBrush}" Margin="0,0,0,6"/>
+                                        <TextBlock Text="本项目全部 C# / XAML 源代码与安装器源码遵循 MIT 协议开源。允许自由使用、复制、修改、合并、发布与商用，仅需在副本中保留版权声明（Copyright © 2026 LKfukurou）与 MIT 许可声明。"
+                                                   FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"
+                                                   TextWrapping="Wrap" LineHeight="19"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Column="2" Background="#0F172D" BorderBrush="#263963"
+                                        BorderThickness="1" CornerRadius="10" Padding="14,12">
+                                    <StackPanel>
+                                        <TextBlock Text="🗺 内嵌手绘印章许可：CC BY-NC 4.0" FontSize="13.5" FontWeight="SemiBold"
+                                                   Foreground="#5EEAD4" Margin="0,0,0,6"/>
+                                        <TextBlock Text="软件内嵌的 76 枚中世纪牛皮纸手绘地图印章（Assets/MapStamps/*.png，经 AI 辅助绘制与人工精修制作）采用署名-非商业性使用 4.0 协议：允许在星图内自由绘制导出原创地图与非商业分享；禁止单独提取原始印章包转售或作为商业素材库分发。"
+                                                   FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"
+                                                   TextWrapping="Wrap" LineHeight="19"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+
+                            <Expander Header="查看 MIT License 完整协议正文与第三方致谢"
+                                      Foreground="{StaticResource GoldPrimaryBrush}" FontSize="12.5"
+                                      Background="#0B1122" BorderBrush="{StaticResource BorderSubtleBrush}"
+                                      BorderThickness="1" Padding="12,8">
+                                <TextBox IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0"
+                                         Background="Transparent" Foreground="{StaticResource TextSecondaryBrush}"
+                                         FontFamily="Consolas, Microsoft YaHei UI" FontSize="11.5"
+                                         Margin="0,8,0,0" x:Name="FullLicenseTextBox" helpers:UiLocalizer.Skip="True"/>
+                            </Expander>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Disclaimer & Credits -->
+                    <Border Style="{StaticResource AtlasCardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="📌 免责声明与技术栈致谢" Style="{StaticResource CardTitleStyle}"/>
+                            <TextBlock Text="• 免责声明：本开源软件按「现状（AS IS）」提供，不附带任何明示或暗示的适用性或无缺陷担保。尽管星图内置独立目录保护、原子写入与自动历史快照，仍强烈建议您定期使用「.atlas 整库导出」将重要世界观备份至云盘或移动硬盘。"
+                                       FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"
+                                       TextWrapping="Wrap" LineHeight="19" Margin="0,0,0,6"/>
+                            <TextBlock Text="• 技术栈与零依赖声明：基于 Microsoft .NET 10 与 Windows Presentation Foundation (WPF)（MIT License）纯原生构建，零第三方 NuGet 商业依赖，纯净轻量。"
+                                       FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"
+                                       TextWrapping="Wrap" LineHeight="19" Margin="0,0,0,6"/>
+                            <TextBlock x:Name="RepoUrlHintText" FontSize="11.5" Foreground="{StaticResource TextMutedBrush}"
+                                       TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</UserControl>

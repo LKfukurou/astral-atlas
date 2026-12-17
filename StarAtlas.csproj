@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>星图</AssemblyName>
+    <RootNamespace>StarAtlas</RootNamespace>
+    <ApplicationIcon>Assets\StarAtlas.ico</ApplicationIcon>
+    <Version>0.1.0-beta.1</Version>
+    <InformationalVersion>Beta 0.1</InformationalVersion>
+    <AssemblyVersion>0.1.0.0</AssemblyVersion>
+    <FileVersion>0.1.0.0</FileVersion>
+    <Product>星图 · AstralAtlas</Product>
+    <Authors>LKfukurou</Authors>
+    <Company>LKfukurou</Company>
+    <Copyright>Copyright (c) 2026 LKfukurou</Copyright>
+    <RepositoryUrl>https://github.com/LKfukurou/astral-atlas</RepositoryUrl>
+    <Description>世界观与 OC 创作工坊（Beta 0.1）</Description>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Installer\**;Dist\**;Release\**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\StarAtlas.ico" />
+    <EmbeddedResource Include="Assets\MapStamps\*.png" />
+  </ItemGroup>
+
+</Project>

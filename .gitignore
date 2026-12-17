@@ -1,0 +1,20 @@
+# Build artifacts
+bin/
+obj/
+Release/
+Release_*/
+Dist/
+Installer/Payload/*.zip
+Installer/bin/
+Installer/obj/
+
+# User & IDE files
+.vs/
+*.user
+*.suo
+*.log
+
+# Local test worlds / backups
+Worlds/
+UserData/
+*.atlas

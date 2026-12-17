@@ -1,0 +1,92 @@
+<Window x:Class="StarAtlas.Views.Dialogs.AtlasImportDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        SizeToContent="Height"
+        Width="560"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+    <Border Background="#11182E" BorderBrush="{StaticResource BorderGoldSoftBrush}"
+            BorderThickness="1.3" CornerRadius="14" Padding="24" Margin="12">
+        <Border.Effect>
+            <DropShadowEffect Color="#000000" BlurRadius="26" Opacity="0.65" ShadowDepth="6"/>
+        </Border.Effect>
+        <StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                <TextBlock Text="📥 导入 .atlas 世界档案包" FontFamily="{StaticResource FontDisplay}"
+                           FontSize="19" Foreground="{StaticResource GoldBrightBrush}" VerticalAlignment="Center"/>
+                <Border x:Name="PkgTypeBadge" Background="#266E8EFB" BorderBrush="#666E8EFB"
+                        BorderThickness="1" CornerRadius="8" Padding="8,2" Margin="10,0,0,0" VerticalAlignment="Center">
+                    <TextBlock x:Name="PkgTypeText" Text="单世界包" FontSize="11" Foreground="#A5B8FF"/>
+                </Border>
+            </StackPanel>
+
+            <TextBlock x:Name="FileSummaryText" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"
+                       TextWrapping="Wrap" Margin="0,0,0,14"/>
+
+            <!-- World list inside archive -->
+            <TextBlock Text="档案包内含世界观：" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,6"/>
+            <Border Background="#0B1122" BorderBrush="{StaticResource BorderSubtleBrush}"
+                    BorderThickness="1" CornerRadius="10" Padding="10" MaxHeight="200" Margin="0,0,0,14">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ItemsControl x:Name="WorldsList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#141E38" BorderBrush="#26365E" BorderThickness="1"
+                                        CornerRadius="8" Padding="11,8" Margin="0,0,0,7">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Name}" FontSize="13.5" FontWeight="SemiBold"
+                                                       Foreground="{StaticResource TextPrimaryBrush}"/>
+                                            <TextBlock Text="{Binding DetailLine}" FontSize="11.2"
+                                                       Foreground="{StaticResource TextSecondaryBrush}" Margin="0,3,0,0"/>
+                                        </StackPanel>
+                                        <Border Grid.Column="1" Background="{Binding BadgeBg}" BorderBrush="{Binding BadgeBorder}"
+                                                BorderThickness="1" CornerRadius="8" Padding="8,2" VerticalAlignment="Center" Margin="8,0,0,0">
+                                            <TextBlock Text="{Binding StatusBadge}" FontSize="10.8" Foreground="{Binding BadgeFg}"/>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Border>
+
+            <!-- Conflict handling (shown when any world exists locally) -->
+            <StackPanel x:Name="ConflictPanel" Visibility="Collapsed" Margin="0,0,0,14">
+                <TextBlock Text="检测到本地已有同 ID 世界，请选择处理方式：" Style="{StaticResource FieldLabelStyle}"
+                           Foreground="#FCD34D" Margin="0,0,0,6"/>
+
+                <RadioButton x:Name="OptCopy" GroupName="ConflictMode" IsChecked="True"
+                             Foreground="{StaticResource TextPrimaryBrush}" FontSize="12.5" Margin="0,2,0,6" Cursor="Hand"
+                             Content="作为新副本导入（推荐 · 自动分配新 ID，完全保留本地原世界）"/>
+                <RadioButton x:Name="OptOverwrite" GroupName="ConflictMode"
+                             Foreground="{StaticResource TextPrimaryBrush}" FontSize="12.5" Margin="0,0,0,6" Cursor="Hand"
+                             Content="覆盖本地同 ID 世界（覆盖前会自动备份本地原存档至 backups/）"/>
+                <RadioButton x:Name="OptSkip" GroupName="ConflictMode"
+                             Foreground="{StaticResource TextPrimaryBrush}" FontSize="12.5" Margin="0,0,0,2" Cursor="Hand"
+                             Content="跳过本地已存在世界（仅导入本地缺失的新世界）"/>
+            </StackPanel>
+
+            <Border Background="#18223D" BorderBrush="#2A3A63" BorderThickness="1" CornerRadius="8"
+                    Padding="10,8" Margin="0,0,0,14">
+                <TextBlock Text="✦ 跨版本安全兼容：导入时会自动执行数据结构版本升级迁移，完整保留所有角色、立绘、设定词条、关系网、时间线与地图。"
+                           FontSize="11.3" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="取消" Style="{StaticResource GhostButtonStyle}"
+                        Width="88" Margin="0,0,10,0" Click="Cancel_Click" IsCancel="True"/>
+                <Button Content="📥 确认导入世界包" Style="{StaticResource GoldPrimaryButtonStyle}"
+                        Padding="18,7" Click="Confirm_Click" IsDefault="True"/>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

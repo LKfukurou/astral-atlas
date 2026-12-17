@@ -1,0 +1,250 @@
+<UserControl x:Class="StarAtlas.Views.OverviewView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="28,22,28,32">
+        <StackPanel MaxWidth="1120">
+            <!-- Hero Banner -->
+            <Border CornerRadius="16" Padding="28,24" Margin="0,0,0,20"
+                    BorderBrush="{StaticResource BorderGoldSoftBrush}" BorderThickness="1.2">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#1B284C" Offset="0"/>
+                        <GradientStop Color="#111932" Offset="0.58"/>
+                        <GradientStop Color="#0D1326" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Subtle decorative star watermark -->
+                    <Canvas IsHitTestVisible="False" Opacity="0.16" HorizontalAlignment="Right" Width="220" Height="130">
+                        <Ellipse Width="120" Height="120" Stroke="{StaticResource GoldPrimaryBrush}" StrokeThickness="1"
+                                 Canvas.Right="20" Canvas.Top="4" StrokeDashArray="4 3"/>
+                        <Ellipse Width="78" Height="78" Stroke="{StaticResource NebulaBlueBrush}" StrokeThickness="1"
+                                 Canvas.Right="41" Canvas.Top="25"/>
+                        <TextBlock Text="✦" FontSize="38" Foreground="{StaticResource GoldBrightBrush}" Canvas.Right="65" Canvas.Top="37"/>
+                    </Canvas>
+
+                    <StackPanel Grid.Column="0" Margin="0,0,24,0">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <Border Background="#26D9B66B" BorderBrush="{StaticResource BorderGoldSoftBrush}"
+                                    BorderThickness="1" CornerRadius="12" Padding="10,3">
+                                <TextBlock Text="✦ 世界观主典籍" FontSize="11.5" Foreground="{StaticResource GoldBrightBrush}"/>
+                            </Border>
+                            <TextBlock x:Name="UpdatedAtText" FontSize="12" Foreground="{StaticResource TextMutedBrush}"
+                                       VerticalAlignment="Center" Margin="12,0,0,0"/>
+                        </StackPanel>
+
+                        <TextBox x:Name="WorldNameBox"
+                                 FontFamily="{StaticResource FontDisplay}" FontSize="28" FontWeight="Bold"
+                                 Foreground="{StaticResource GoldBrightBrush}"
+                                 Background="Transparent" BorderThickness="0" CaretBrush="{StaticResource GoldBrightBrush}"
+                                 Padding="0,2" TextChanged="WorldMeta_TextChanged"/>
+
+                        <TextBox x:Name="WorldTaglineBox"
+                                 FontSize="14" Foreground="{StaticResource TextSecondaryBrush}"
+                                 Background="Transparent" BorderThickness="0" CaretBrush="{StaticResource GoldBrightBrush}"
+                                 Padding="0,4,0,10" TextChanged="WorldMeta_TextChanged"/>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                            <TextBlock Text="题材与标签：" VerticalAlignment="Center" FontSize="12.5"
+                                       Foreground="{StaticResource TextMutedBrush}" Margin="0,0,8,0"/>
+                            <TextBox x:Name="WorldGenreBox" Style="{StaticResource AtlasTextBoxStyle}"
+                                     Width="340" FontSize="12.5" Padding="10,5"
+                                     Tag="例：星辰幻想 / 蒸汽朋克 / 现代群像"
+                                     TextChanged="WorldMeta_TextChanged"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <Button Content="＋ 新建世界观" Style="{StaticResource GoldPrimaryButtonStyle}"
+                                Margin="0,0,0,7" MinWidth="168" Click="NewWorld_Click"/>
+                        <UniformGrid Columns="2" Margin="0,0,0,7">
+                            <Button Content="📦 导出 .atlas" Style="{StaticResource GhostButtonStyle}"
+                                    Padding="8,5" FontSize="11.8" Margin="0,0,4,0"
+                                    ToolTip="一键打包导出当前世界与全部图片为 .atlas 文件" Click="ExportAtlas_Click"/>
+                            <Button Content="📥 导入 .atlas" Style="{StaticResource GhostButtonStyle}"
+                                    Padding="8,5" FontSize="11.8" Margin="4,0,0,0"
+                                    ToolTip="导入单世界或整库 .atlas 世界档案包" Click="ImportAtlas_Click"/>
+                        </UniformGrid>
+                        <Button Content="⤓ 导出 Markdown 设定集" Style="{StaticResource GhostButtonStyle}"
+                                Margin="0,0,0,7" MinWidth="168" Click="ExportMarkdown_Click"/>
+                        <Button Content="删除当前世界" Style="{StaticResource DangerGhostButtonStyle}"
+                                MinWidth="168" Click="DeleteWorld_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Stats Row -->
+            <UniformGrid Columns="5" Margin="0,0,0,20">
+                <Border Style="{StaticResource AtlasCardStyle}" Margin="0,0,12,0" Cursor="Hand" MouseLeftButtonUp="GoCharacters_Click">
+                    <StackPanel>
+                        <TextBlock Text="✦ 登场角色 / OC" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                        <TextBlock x:Name="StatCharacters" Text="0" FontFamily="{StaticResource FontDisplay}"
+                                   FontSize="30" Foreground="{StaticResource GoldBrightBrush}" Margin="0,6,0,2"/>
+                        <TextBlock Text="点击进入角色档案工坊 →" FontSize="11.5" Foreground="{StaticResource TextMutedBrush}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource AtlasCardStyle}" Margin="0,0,12,0" Cursor="Hand" MouseLeftButtonUp="GoGraph_Click">
+                    <StackPanel>
+                        <TextBlock Text="✧ 星轨关系连线" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                        <TextBlock x:Name="StatRelations" Text="0" FontFamily="{StaticResource FontDisplay}"
+                                   FontSize="30" Foreground="{StaticResource NebulaBlueBrush}" Margin="0,6,0,2"/>
+                        <TextBlock Text="点击打开可视化关系星图 →" FontSize="11.5" Foreground="{StaticResource TextMutedBrush}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource AtlasCardStyle}" Margin="0,0,12,0" Cursor="Hand" MouseLeftButtonUp="GoLore_Click">
+                    <StackPanel>
+                        <TextBlock Text="◈ 世界观设定词条" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                        <TextBlock x:Name="StatLore" Text="0" FontFamily="{StaticResource FontDisplay}"
+                                   FontSize="30" Foreground="{StaticResource StarCyanBrush}" Margin="0,6,0,2"/>
+                        <TextBlock Text="点击查阅与编纂设定典籍 →" FontSize="11.5" Foreground="{StaticResource TextMutedBrush}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource AtlasCardStyle}" Margin="0,0,12,0" Cursor="Hand" MouseLeftButtonUp="GoTimeline_Click">
+                    <StackPanel>
+                        <TextBlock Text="⟡ 编年史大事件" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                        <TextBlock x:Name="StatEvents" Text="0" FontFamily="{StaticResource FontDisplay}"
+                                   FontSize="30" Foreground="{StaticResource NebulaVioletBrush}" Margin="0,6,0,2"/>
+                        <TextBlock Text="点击梳理纪元与时间脉络 →" FontSize="11.5" Foreground="{StaticResource TextMutedBrush}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource AtlasCardStyle}" Cursor="Hand" MouseLeftButtonUp="GoMaps_Click">
+                    <StackPanel>
+                        <TextBlock Text="🗺 手绘古卷舆图" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                        <TextBlock x:Name="StatMaps" Text="0" FontFamily="{StaticResource FontDisplay}"
+                                   FontSize="30" Foreground="{StaticResource GoldBrightBrush}" Margin="0,6,0,2"/>
+                        <TextBlock Text="点击绘制舆图与联动探索 →" FontSize="11.5" Foreground="{StaticResource TextMutedBrush}"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- Two-column World Description & Quick Gallery -->
+            <Grid Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.25*"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource AtlasCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="✦ 世界观总述" Style="{StaticResource CardTitleStyle}"/>
+                        <TextBox x:Name="WorldDescriptionBox" Style="{StaticResource AtlasMultilineTextBoxStyle}"
+                                 MinHeight="145" Tag="写下这个世界的起源、地理风貌、时代背景与核心矛盾..."
+                                 TextChanged="WorldMeta_TextChanged"/>
+
+                        <TextBlock Text="✦ 创作法则与灵感备忘" Style="{StaticResource CardTitleStyle}" Margin="0,16,0,8"/>
+                        <TextBox x:Name="WorldRulesBox" Style="{StaticResource AtlasMultilineTextBoxStyle}"
+                                 MinHeight="110" Tag="记录该世界观的底层铁律、写作禁忌、待补充灵感..."
+                                 TextChanged="WorldMeta_TextChanged"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource AtlasCardStyle}">
+                    <DockPanel>
+                        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                            <Button DockPanel.Dock="Right" Content="＋ 新角色" Style="{StaticResource GhostButtonStyle}"
+                                    Padding="10,4" FontSize="12" Click="QuickAddCharacter_Click"/>
+                            <TextBlock Text="✦ 角色星廊" Style="{StaticResource CardTitleStyle}" Margin="0" VerticalAlignment="Center"/>
+                        </DockPanel>
+
+                        <ItemsControl x:Name="CharacterGallery">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="#0F172D" BorderBrush="#233156" BorderThickness="1"
+                                            CornerRadius="10" Padding="11,9" Margin="0,0,0,8"
+                                            Cursor="Hand" MouseLeftButtonUp="CharacterCard_Click" Tag="{Binding Id}">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="42"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <Grid Width="38" Height="38">
+                                                <Ellipse Fill="{Binding ThemeColor, Converter={StaticResource HexToSoftBrush}}"
+                                                         Stroke="{Binding ThemeColor, Converter={StaticResource HexToBrush}}"
+                                                         StrokeThickness="1.5"/>
+                                                <TextBlock Text="{Binding Name, Converter={StaticResource InitialsConverter}}"
+                                                           FontFamily="{StaticResource FontDisplay}" FontSize="15"
+                                                           Foreground="{Binding ThemeColor, Converter={StaticResource HexToBrush}}"
+                                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                <Ellipse Visibility="{Binding AvatarFile, Converter={StaticResource NullToVis}}">
+                                                    <Ellipse.Fill>
+                                                        <ImageBrush ImageSource="{Binding AvatarFile, Converter={StaticResource ImageFileToBitmap}, ConverterParameter=120}"
+                                                                    Stretch="UniformToFill"/>
+                                                    </Ellipse.Fill>
+                                                </Ellipse>
+                                            </Grid>
+
+                                            <StackPanel Grid.Column="1" Margin="10,0,8,0" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="13.5"/>
+                                                <TextBlock Text="{Binding SubtitleDisplay}" FontSize="11.5"
+                                                           Foreground="{StaticResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis"/>
+                                            </StackPanel>
+
+                                            <TextBlock Grid.Column="2" Text="›" FontSize="18"
+                                                       Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </DockPanel>
+                </Border>
+            </Grid>
+
+            <!-- Recent Timeline & Quick Actions -->
+            <Border Style="{StaticResource AtlasCardStyle}">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,12">
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <Button Content="＋ 新词条" Style="{StaticResource GhostButtonStyle}" Margin="0,0,8,0" Click="QuickAddLore_Click"/>
+                            <Button Content="＋ 新事件" Style="{StaticResource GhostButtonStyle}" Click="QuickAddEvent_Click"/>
+                        </StackPanel>
+                        <TextBlock Text="⟡ 近期编年史脉络" Style="{StaticResource CardTitleStyle}" Margin="0" VerticalAlignment="Center"/>
+                    </DockPanel>
+
+                    <ItemsControl x:Name="TimelinePreview">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#0E1529" BorderBrush="#212F52" BorderThickness="1"
+                                        CornerRadius="8" Padding="12,9" Margin="0,0,0,7"
+                                        Cursor="Hand" MouseLeftButtonUp="EventRow_Click" Tag="{Binding Id}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="150"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding DateLabel}" Foreground="{StaticResource GoldPrimaryBrush}"
+                                                   FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                        <StackPanel Grid.Column="1" Margin="8,0">
+                                            <TextBlock Text="{Binding Title}" FontSize="13.5" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding Summary}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"
+                                                       TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                        <Border Grid.Column="2" Background="{Binding Color, Converter={StaticResource HexToSoftBrush}}"
+                                                BorderBrush="{Binding Color, Converter={StaticResource HexToBorderBrush}}"
+                                                BorderThickness="1" CornerRadius="10" Padding="8,2" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Importance, Converter={StaticResource LocText}}" FontSize="11"
+                                                       Foreground="{Binding Color, Converter={StaticResource HexToBrush}}"/>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

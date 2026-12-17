@@ -1,0 +1,334 @@
+<Window x:Class="StarAtlas.Views.Dialogs.DataVaultDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Width="740"
+        Height="620"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+    <Border Background="#10172C" BorderBrush="{StaticResource BorderGoldSoftBrush}"
+            BorderThickness="1.3" CornerRadius="16" Margin="12">
+        <Border.Effect>
+            <DropShadowEffect Color="#000000" BlurRadius="30" Opacity="0.7" ShadowDepth="8"/>
+        </Border.Effect>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Border Grid.Row="0" Background="#0C1224" CornerRadius="16,16,0,0"
+                    BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,0,0,1"
+                    Padding="24,18" MouseLeftButtonDown="Header_MouseDown">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="✕" Style="{StaticResource GhostButtonStyle}"
+                            Width="32" Height="30" Padding="0" Click="Close_Click"/>
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🛡 数据安全、更新与 .atlas 归档中心"
+                                       FontFamily="{StaticResource FontDisplay}" FontSize="19"
+                                       Foreground="{StaticResource GoldBrightBrush}" VerticalAlignment="Center"/>
+                            <Border Background="#2634D399" BorderBrush="#8034D399" BorderThickness="1"
+                                    CornerRadius="8" Padding="8,2" Margin="12,0,0,0" VerticalAlignment="Center">
+                                <TextBlock x:Name="VersionBadgeText" Text="v1.1.0 · Schema v3"
+                                           FontSize="11" Foreground="#6EE7B7"/>
+                            </Border>
+                        </StackPanel>
+                        <TextBlock Text="程序与数据已彻底分离：覆盖更新或解压新版星图 .exe 时，您的全部世界、角色立绘与地图将自动无损继承。"
+                                   FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- Sub-tab Bar -->
+            <Border Grid.Row="1" Background="#0E1529" BorderBrush="{StaticResource BorderSubtleBrush}"
+                    BorderThickness="0,0,0,1" Padding="24,10">
+                <StackPanel Orientation="Horizontal">
+                    <Button x:Name="TabArchiveBtn" Content="📦 .atlas 导出与导入"
+                            Style="{StaticResource GoldPrimaryButtonStyle}" Padding="14,6" FontSize="12.5"
+                            Margin="0,0,8,0" Click="SwitchTab_Click" Tag="Archive"/>
+                    <Button x:Name="TabStorageBtn" Content="🛡 程序数据分离与旧版迁移"
+                            Style="{StaticResource GhostButtonStyle}" Padding="14,6" FontSize="12.5"
+                            Margin="0,0,8,0" Click="SwitchTab_Click" Tag="Storage"/>
+                    <Button x:Name="TabBackupsBtn" Content="⏪ 历史快照与一键回滚"
+                            Style="{StaticResource GhostButtonStyle}" Padding="14,6" FontSize="12.5"
+                            Click="SwitchTab_Click" Tag="Backups"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Body Tabs -->
+            <Grid Grid.Row="2">
+                <!-- ==================== TAB 1: .atlas ARCHIVE ==================== -->
+                <ScrollViewer x:Name="PanelArchive" VerticalScrollBarVisibility="Auto" Padding="24,18">
+                    <StackPanel>
+                        <!-- Single world export -->
+                        <Border Background="#151F3A" BorderBrush="{StaticResource BorderGoldSoftBrush}"
+                                BorderThickness="1" CornerRadius="12" Padding="18,15" Margin="0,0,0,12">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Text="📦 一键导出当前世界（.atlas 专属档案包）"
+                                               FontSize="14.5" FontWeight="SemiBold" Foreground="{StaticResource GoldBrightBrush}"/>
+                                    <TextBlock x:Name="CurrentWorldExportDesc" FontSize="12"
+                                               Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,5,0,0"/>
+                                </StackPanel>
+                                <Button Grid.Column="1" Content="导出当前世界 .atlas"
+                                        Style="{StaticResource GoldPrimaryButtonStyle}"
+                                        VerticalAlignment="Center" Padding="16,8" Click="ExportCurrentWorld_Click"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Full library export -->
+                        <Border Background="#141D36" BorderBrush="{StaticResource BorderSubtleBrush}"
+                                BorderThickness="1" CornerRadius="12" Padding="18,15" Margin="0,0,0,12">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Text="🗂 一键整库全量备份（全部世界 → 单个 .atlas）"
+                                               FontSize="14.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                                    <TextBlock x:Name="AllWorldsExportDesc" FontSize="12"
+                                               Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,5,0,0"/>
+                                </StackPanel>
+                                <Button Grid.Column="1" Content="整库打包 .atlas"
+                                        Style="{StaticResource GhostButtonStyle}"
+                                        VerticalAlignment="Center" Padding="16,8" Click="ExportAllWorlds_Click"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Import .atlas -->
+                        <Border Background="#141D36" BorderBrush="{StaticResource BorderSubtleBrush}"
+                                BorderThickness="1" CornerRadius="12" Padding="18,15" Margin="0,0,0,12">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Text="📥 导入 .atlas 世界档案包（支持单世界或整库包）"
+                                               FontSize="14.5" FontWeight="SemiBold" Foreground="#6EE7B7"/>
+                                    <TextBlock Text="导入前可预览内含世界与资源数量；若与本地世界 ID 重复，支持「保留原世界新建副本」或「先备份再覆盖」。也支持直接将 .atlas 文件拖拽到主窗口导入。"
+                                               FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,5,0,0"/>
+                                </StackPanel>
+                                <Button Grid.Column="1" Content="选择 .atlas 导入"
+                                        Style="{StaticResource GhostButtonStyle}"
+                                        VerticalAlignment="Center" Padding="16,8" Click="ImportAtlas_Click"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- File association -->
+                        <Border Background="#121A31" BorderBrush="#233156"
+                                BorderThickness="1" CornerRadius="12" Padding="16,13">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,14,0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="🔗 Windows 文件关联（双击 .atlas 直接用星图打开）"
+                                                   FontSize="13.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                                        <Border x:Name="AssocStatusBadge" Background="#2669789E" CornerRadius="6"
+                                                Padding="7,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock x:Name="AssocStatusText" Text="未关联" FontSize="10.5" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <TextBlock Text="仅写入当前用户配置（无需管理员权限），关联后系统中的 .atlas 文件会显示星图专属图标并支持双击导入。"
+                                               FontSize="11.5" Foreground="{StaticResource TextMutedBrush}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                </StackPanel>
+                                <Button x:Name="ToggleAssocBtn" Grid.Column="1" Content="一键关联 .atlas"
+                                        Style="{StaticResource GhostButtonStyle}"
+                                        VerticalAlignment="Center" Padding="13,6" FontSize="12" Click="ToggleAssociation_Click"/>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- ==================== TAB 2: STORAGE & UPGRADE ==================== -->
+                <ScrollViewer x:Name="PanelStorage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" Padding="24,18">
+                    <StackPanel>
+                        <Border Background="#141D36" BorderBrush="{StaticResource BorderGoldSoftBrush}"
+                                BorderThickness="1" CornerRadius="12" Padding="18,15" Margin="0,0,0,12">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                    <TextBlock Text="📂 当前独立数据目录" FontSize="14.5" FontWeight="SemiBold"
+                                               Foreground="{StaticResource GoldBrightBrush}" VerticalAlignment="Center"/>
+                                    <Border x:Name="DirModeBadge" Background="#2634D399" BorderBrush="#6634D399" BorderThickness="1"
+                                            CornerRadius="8" Padding="8,2" Margin="10,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock x:Name="DirModeText" Text="独立用户目录（更新安全）" FontSize="10.8" Foreground="#6EE7B7"/>
+                                    </Border>
+                                </StackPanel>
+
+                                <TextBox x:Name="DataDirBox" Style="{StaticResource AtlasTextBoxStyle}"
+                                         IsReadOnly="True" FontSize="12" Padding="10,7" Margin="0,0,0,10"/>
+
+                                <WrapPanel>
+                                    <Button Content="📂 在资源管理器中打开" Style="{StaticResource GhostButtonStyle}"
+                                            Padding="12,6" FontSize="12" Margin="0,0,8,6" Click="OpenDataDir_Click"/>
+                                    <Button Content="🔄 更改数据目录（自动迁移）" Style="{StaticResource GoldPrimaryButtonStyle}"
+                                            Padding="12,6" FontSize="12" Margin="0,0,8,6" Click="ChangeDataDir_Click"/>
+                                    <Button x:Name="ResetDefaultDirBtn" Content="↩ 恢复默认独立目录" Style="{StaticResource GhostButtonStyle}"
+                                            Padding="12,6" FontSize="12" Margin="0,0,0,6" Click="ResetDefaultDir_Click"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Legacy rescue -->
+                        <Border Background="#141D36" BorderBrush="{StaticResource BorderSubtleBrush}"
+                                BorderThickness="1" CornerRadius="12" Padding="18,15" Margin="0,0,0,12">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,14,0">
+                                    <TextBlock Text="📥 从旧版程序目录扫描迁移历史世界"
+                                               FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                                    <TextBlock Text="如果你之前把旧版「星图」放在其他磁盘或压缩包解压目录，点击右侧选择旧版文件夹（或其 Worlds 子目录），即可无损合并导入所有历史世界与图片。"
+                                               FontSize="11.8" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,5,0,0"/>
+                                </StackPanel>
+                                <Button Grid.Column="1" Content="选择旧目录迁移"
+                                        Style="{StaticResource GhostButtonStyle}"
+                                        VerticalAlignment="Center" Padding="14,7" FontSize="12" Click="MigrateLegacyDir_Click"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- 4-layer safety summary + upgrade log -->
+                        <Border Background="#111930" BorderBrush="#233156"
+                                BorderThickness="1" CornerRadius="12" Padding="16,14">
+                            <StackPanel>
+                                <TextBlock Text="✦ 4 重更新防丢保障机制已启用" FontSize="13.5" FontWeight="SemiBold"
+                                           Foreground="{StaticResource GoldPrimaryBrush}" Margin="0,0,0,6"/>
+                                <TextBlock FontSize="11.8" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" LineHeight="20"
+                                           Text="1. 程序与数据彻底分离：数据固定存放于用户目录，覆盖或更换新版 exe 绝不丢失。&#x0a;2. 版本升级前置快照：检测到软件版本或数据结构更新时，先自动备份再无损迁移。&#x0a;3. 原子写入 + 损坏自愈：先写临时文件再替换，遇断电损坏时自动从历史快照恢复。&#x0a;4. .atlas 专属世界档案包：随时一键整库或单世界归档，跨电脑、重装系统也能完整还原。"/>
+
+                                <StackPanel x:Name="UpgradeLogPanel" Visibility="Collapsed" Margin="0,12,0,0">
+                                    <TextBlock Text="本次启动升级与迁移记录：" FontSize="12" FontWeight="SemiBold"
+                                               Foreground="#6EE7B7" Margin="0,0,0,4"/>
+                                    <TextBlock x:Name="UpgradeLogText" FontSize="11.5"
+                                               Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- ==================== TAB 3: SNAPSHOTS & ROLLBACK ==================== -->
+                <Grid x:Name="PanelBackups" Visibility="Collapsed" Margin="24,18">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <DockPanel Grid.Row="0" Margin="0,0,0,12">
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <Button Content="📸 立即创建安全快照" Style="{StaticResource GoldPrimaryButtonStyle}"
+                                    Padding="12,6" FontSize="12" Margin="0,0,8,0" Click="CreateSnapshot_Click"/>
+                            <Button Content="📂 打开快照目录" Style="{StaticResource GhostButtonStyle}"
+                                    Padding="10,6" FontSize="12" Click="OpenBackupsDir_Click"/>
+                        </StackPanel>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock x:Name="BackupWorldTitle" Text="当前世界历史快照"
+                                       FontSize="14.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                            <TextBlock Text="编辑期间每 10 分钟自动滚动备份（保留最新 15 份），升级与手动快照永久留存。"
+                                       FontSize="11.5" Foreground="{StaticResource TextMutedBrush}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </DockPanel>
+
+                    <Border Grid.Row="1" Background="#0B1122" BorderBrush="{StaticResource BorderSubtleBrush}"
+                            BorderThickness="1" CornerRadius="10" Padding="8">
+                        <Grid>
+                            <ListBox x:Name="BackupsList" Background="Transparent" BorderThickness="0"
+                                     ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                <ListBox.ItemContainerStyle>
+                                    <Style TargetType="ListBoxItem">
+                                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                        <Setter Property="Padding" Value="0"/>
+                                        <Setter Property="Margin" Value="0,0,0,6"/>
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="ListBoxItem">
+                                                    <Border x:Name="RowBorder" Background="#141D36" BorderBrush="#243154"
+                                                            BorderThickness="1" CornerRadius="8" Padding="12,9" Cursor="Hand">
+                                                        <ContentPresenter/>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="RowBorder" Property="Background" Value="#1B284B"/>
+                                                        </Trigger>
+                                                        <Trigger Property="IsSelected" Value="True">
+                                                            <Setter TargetName="RowBorder" Property="Background" Value="#1F2E56"/>
+                                                            <Setter TargetName="RowBorder" Property="BorderBrush" Value="{StaticResource GoldPrimaryBrush}"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </ListBox.ItemContainerStyle>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Border Background="#26D9B66B" BorderBrush="#66D9B66B" BorderThickness="1"
+                                                    CornerRadius="6" Padding="8,2" VerticalAlignment="Center" Margin="0,0,10,0">
+                                                <TextBlock Text="{Binding KindLabel}" FontSize="11" Foreground="{StaticResource GoldBrightBrush}"/>
+                                            </Border>
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding TimestampDisplay}" FontSize="13" FontWeight="SemiBold"
+                                                           Foreground="{StaticResource TextPrimaryBrush}"/>
+                                                <TextBlock Text="{Binding FileName}" FontSize="11"
+                                                           Foreground="{StaticResource TextMutedBrush}" TextTrimming="CharacterEllipsis"/>
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="2" Text="{Binding SizeDisplay}" FontSize="11.5"
+                                                       Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+
+                            <TextBlock x:Name="EmptyBackupsHint"
+                                       Text="当前世界尚无历史快照，点击上方「📸 立即创建安全快照」即可保存首个还原点。"
+                                       FontSize="12.5" Foreground="{StaticResource TextMutedBrush}"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+                        </Grid>
+                    </Border>
+
+                    <DockPanel Grid.Row="2" Margin="0,12,0,0">
+                        <Button DockPanel.Dock="Right" Content="⏪ 恢复选中的历史快照"
+                                Style="{StaticResource GhostButtonStyle}" Padding="16,7" Click="RestoreSnapshot_Click"/>
+                        <TextBlock Text="提示：执行回滚前会自动把当前最新状态另存为一份「回滚前安全备份」，绝不误覆盖。"
+                                   FontSize="11.5" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center"/>
+                    </DockPanel>
+                </Grid>
+            </Grid>
+
+            <!-- Footer -->
+            <Border Grid.Row="3" Background="#0C1224" CornerRadius="0,0,16,16"
+                    BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,1,0,0"
+                    Padding="24,12">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="完成" Style="{StaticResource GhostButtonStyle}"
+                            Width="90" Click="Close_Click" IsCancel="True"/>
+                    <TextBlock x:Name="FooterHintText" FontSize="11.8"
+                               Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

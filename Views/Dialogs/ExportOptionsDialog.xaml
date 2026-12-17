@@ -1,0 +1,180 @@
+<Window x:Class="StarAtlas.Views.Dialogs.ExportOptionsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        SizeToContent="Height"
+        Width="520"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+    <Border Background="#11182E" BorderBrush="{StaticResource BorderGoldSoftBrush}"
+            BorderThickness="1.3" CornerRadius="14" Padding="24" Margin="12">
+        <Border.Effect>
+            <DropShadowEffect Color="#000000" BlurRadius="26" Opacity="0.65" ShadowDepth="6"/>
+        </Border.Effect>
+        <StackPanel>
+            <TextBlock x:Name="TitleText" Text="⤓ 极清导出设置" FontFamily="{StaticResource FontDisplay}"
+                       FontSize="19" Foreground="{StaticResource GoldBrightBrush}" Margin="0,0,0,5"/>
+            <TextBlock x:Name="SubtitleText"
+                       Text="支持真矢量 SVG（放大任意倍永不模糊）以及 4x～8x 超清分块重绘 PNG（放大 5～10 倍依然锐利）。"
+                       FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"
+                       TextWrapping="Wrap" Margin="0,0,0,16"/>
+
+            <!-- Option 1: True Vector SVG -->
+            <RadioButton x:Name="OptSvg" GroupName="ExportMode" IsChecked="True" Margin="0,0,0,10" Cursor="Hand">
+                <RadioButton.Template>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Card" Background="#151F3A" BorderBrush="{StaticResource BorderSubtleBrush}"
+                                BorderThickness="1.2" CornerRadius="10" Padding="14,11">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="26"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Ellipse x:Name="Dot" Width="14" Height="14" Stroke="{StaticResource GoldPrimaryBrush}"
+                                         StrokeThickness="1.8" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="✦ 真矢量 SVG（无限放大不糊 · 推荐）" FontSize="13.5" FontWeight="SemiBold"
+                                               Foreground="{StaticResource GoldBrightBrush}"/>
+                                    <TextBlock Text="纯数学矢量线条与文字，放大 10 倍、50 倍依旧如刀刻般锐利；浏览器、PS、AI、Figma 均可直接打开。"
+                                               FontSize="11.3" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                </StackPanel>
+                                <Border Grid.Column="2" Background="#28D9B66B" CornerRadius="8" Padding="8,2" VerticalAlignment="Top" Margin="8,0,0,0">
+                                    <TextBlock Text="∞ 清晰" FontSize="11" Foreground="{StaticResource GoldBrightBrush}"/>
+                                </Border>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Card" Property="BorderBrush" Value="{StaticResource GoldPrimaryBrush}"/>
+                                <Setter TargetName="Card" Property="Background" Value="#1C2747"/>
+                                <Setter TargetName="Dot" Property="Fill" Value="{StaticResource GoldBrightBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </RadioButton.Template>
+            </RadioButton>
+
+            <!-- Option 2: 4x Ultra-HD PNG -->
+            <RadioButton x:Name="OptPng4x" GroupName="ExportMode" Margin="0,0,0,10" Cursor="Hand">
+                <RadioButton.Template>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Card" Background="#141D36" BorderBrush="{StaticResource BorderSubtleBrush}"
+                                BorderThickness="1.2" CornerRadius="10" Padding="14,10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="26"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Ellipse x:Name="Dot" Width="14" Height="14" Stroke="{StaticResource TextMutedBrush}"
+                                         StrokeThickness="1.8" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="🖼 4x 超清无损 PNG（放大 5 倍清晰）" FontSize="13" FontWeight="SemiBold"
+                                               Foreground="{StaticResource TextPrimaryBrush}"/>
+                                    <TextBlock x:Name="Png4xDesc" Text="适合社交平台分享、高清壁纸与常规放大查看，生成速度快。"
+                                               FontSize="11.3" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                                <TextBlock x:Name="Png4xDim" Grid.Column="2" Text="6400×4000" FontSize="11"
+                                           Foreground="{StaticResource StarCyanBrush}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Card" Property="BorderBrush" Value="{StaticResource GoldPrimaryBrush}"/>
+                                <Setter TargetName="Card" Property="Background" Value="#1C2747"/>
+                                <Setter TargetName="Dot" Property="Stroke" Value="{StaticResource GoldPrimaryBrush}"/>
+                                <Setter TargetName="Dot" Property="Fill" Value="{StaticResource GoldBrightBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </RadioButton.Template>
+            </RadioButton>
+
+            <!-- Option 3: 6x Ultra-HD PNG -->
+            <RadioButton x:Name="OptPng6x" GroupName="ExportMode" Margin="0,0,0,10" Cursor="Hand">
+                <RadioButton.Template>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Card" Background="#141D36" BorderBrush="{StaticResource BorderSubtleBrush}"
+                                BorderThickness="1.2" CornerRadius="10" Padding="14,10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="26"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Ellipse x:Name="Dot" Width="14" Height="14" Stroke="{StaticResource TextMutedBrush}"
+                                         StrokeThickness="1.8" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="🖼 6x 极清无损 PNG（放大 8 倍清晰）" FontSize="13" FontWeight="SemiBold"
+                                               Foreground="{StaticResource TextPrimaryBrush}"/>
+                                    <TextBlock Text="精细重绘全部矢量线条与纸纹，细节近看依然锐利清晰。"
+                                               FontSize="11.3" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                                <TextBlock x:Name="Png6xDim" Grid.Column="2" Text="9600×6000" FontSize="11"
+                                           Foreground="{StaticResource NebulaBlueBrush}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Card" Property="BorderBrush" Value="{StaticResource GoldPrimaryBrush}"/>
+                                <Setter TargetName="Card" Property="Background" Value="#1C2747"/>
+                                <Setter TargetName="Dot" Property="Stroke" Value="{StaticResource GoldPrimaryBrush}"/>
+                                <Setter TargetName="Dot" Property="Fill" Value="{StaticResource GoldBrightBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </RadioButton.Template>
+            </RadioButton>
+
+            <!-- Option 4: 8x Print-Grade PNG -->
+            <RadioButton x:Name="OptPng8x" GroupName="ExportMode" Margin="0,0,0,16" Cursor="Hand">
+                <RadioButton.Template>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Card" Background="#141D36" BorderBrush="{StaticResource BorderSubtleBrush}"
+                                BorderThickness="1.2" CornerRadius="10" Padding="14,10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="26"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Ellipse x:Name="Dot" Width="14" Height="14" Stroke="{StaticResource TextMutedBrush}"
+                                         StrokeThickness="1.8" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="🖼 8x 印刷级巨幅 PNG（放大 10 倍清晰）" FontSize="13" FontWeight="SemiBold"
+                                               Foreground="{StaticResource TextPrimaryBrush}"/>
+                                    <TextBlock Text="矢量分块离线重绘至 8K～12K 级巨幅无损大图，适合大幅海报印刷与极致放大检视。"
+                                               FontSize="11.3" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                </StackPanel>
+                                <TextBlock x:Name="Png8xDim" Grid.Column="2" Text="12800×8000" FontSize="11"
+                                           Foreground="{StaticResource NebulaVioletBrush}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Card" Property="BorderBrush" Value="{StaticResource GoldPrimaryBrush}"/>
+                                <Setter TargetName="Card" Property="Background" Value="#1C2747"/>
+                                <Setter TargetName="Dot" Property="Stroke" Value="{StaticResource GoldPrimaryBrush}"/>
+                                <Setter TargetName="Dot" Property="Fill" Value="{StaticResource GoldBrightBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </RadioButton.Template>
+            </RadioButton>
+
+            <DockPanel>
+                <TextBlock x:Name="HintFooter" Text="提示：PNG 导出自动采用矢量分块重绘，绝不拉伸糊图。"
+                           FontSize="11" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="取消" Style="{StaticResource GhostButtonStyle}"
+                            Width="86" Margin="0,0,10,0" Click="Cancel_Click" IsCancel="True"/>
+                    <Button Content="选择保存路径…" Style="{StaticResource GoldPrimaryButtonStyle}"
+                            MinWidth="128" Click="Confirm_Click" IsDefault="True"/>
+                </StackPanel>
+            </DockPanel>
+        </StackPanel>
+    </Border>
+</Window>

@@ -1,0 +1,45 @@
+name: 🐛 Bug 反馈 / Bug Report
+description: 反馈程序报错、界面异常或崩溃问题 / Report a bug, UI glitch, or crash
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢帮助改进 **星图 · AstralAtlas**！请尽量提供复现步骤，如有崩溃日志可直接粘贴在下方。
+        Thank you for helping improve **AstralAtlas**!
+  - type: input
+    id: version
+    attributes:
+      label: 版本号 / App Version
+      placeholder: "例如：Beta 0.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: 界面语言 / UI Language
+      options:
+        - 简体中文 (zh-CN)
+        - 繁體中文 (zh-TW)
+        - English (en-US)
+        - 日本語 (ja-JP)
+        - 한국어 (ko-KR)
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述与复现步骤 / Description & Steps to Reproduce
+      placeholder: |
+        1. 进入了哪个模块（如：手绘舆图工坊 / 角色档案 / 关系网）
+        2. 进行了什么操作
+        3. 预期效果 vs 实际表现
+    validations:
+      required: true
+  - type: textarea
+    id: crash_log
+    attributes:
+      label: 崩溃日志或截图（选填） / Crash Log or Screenshots (Optional)
+      description: 崩溃日志默认位于 %LocalAppData%\StarAtlas\logs\
+      render: text

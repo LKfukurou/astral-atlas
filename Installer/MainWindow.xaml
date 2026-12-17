@@ -1,0 +1,422 @@
+<Window x:Class="StarAtlasInstaller.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="星图 · AstralAtlas (Beta 0.1) 安装向导"
+        Icon="/Assets/StarAtlas.ico"
+        Width="836" Height="572"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+
+    <Border Margin="14" CornerRadius="18"
+            BorderBrush="{StaticResource BorderGoldSoftBrush}" BorderThickness="1.3"
+            Background="{StaticResource BgBaseBrush}">
+        <Border.Effect>
+            <DropShadowEffect Color="#000000" BlurRadius="30" Opacity="0.72" ShadowDepth="8"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="278"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ==================== LEFT CELESTIAL ASTROLABE COLUMN ==================== -->
+            <Border Grid.Column="0" CornerRadius="17,0,0,17"
+                    BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,0,1,0"
+                    MouseLeftButtonDown="DragArea_MouseDown">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0.4,1">
+                        <GradientStop Color="#070C18" Offset="0"/>
+                        <GradientStop Color="#111C3B" Offset="0.52"/>
+                        <GradientStop Color="#0A1023" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+
+                <Grid ClipToBounds="True">
+                    <Ellipse Width="240" Height="240" HorizontalAlignment="Center" VerticalAlignment="Top"
+                             Margin="0,12,0,0" IsHitTestVisible="False" Opacity="0.28">
+                        <Ellipse.Fill>
+                            <RadialGradientBrush>
+                                <GradientStop Color="#6E8EFB" Offset="0"/>
+                                <GradientStop Color="#006E8EFB" Offset="1"/>
+                            </RadialGradientBrush>
+                        </Ellipse.Fill>
+                    </Ellipse>
+
+                    <Canvas IsHitTestVisible="False">
+                        <Ellipse Width="2.5" Height="2.5" Fill="#F0D28C" Canvas.Left="28" Canvas.Top="30" Opacity="0.7"/>
+                        <Ellipse Width="2" Height="2" Fill="#A5B8FF" Canvas.Left="238" Canvas.Top="42" Opacity="0.65"/>
+                        <Ellipse Width="3" Height="3" Fill="#EFF3FF" Canvas.Left="46" Canvas.Top="178" Opacity="0.55"/>
+                        <Ellipse Width="2" Height="2" Fill="#5EEAD4" Canvas.Left="224" Canvas.Top="198" Opacity="0.6"/>
+                        <Ellipse Width="2" Height="2" Fill="#D9B66B" Canvas.Left="26" Canvas.Top="340" Opacity="0.45"/>
+                        <Ellipse Width="2.5" Height="2.5" Fill="#A5B8FF" Canvas.Left="244" Canvas.Top="412" Opacity="0.5"/>
+                        <TextBlock Text="✧" FontSize="11" Foreground="#77F0D28C" Canvas.Left="216" Canvas.Top="24"/>
+                        <TextBlock Text="✦" FontSize="9" Foreground="#665EEAD4" Canvas.Left="34" Canvas.Top="244"/>
+                    </Canvas>
+
+                    <DockPanel Margin="24,22,24,20">
+                        <!-- Bottom Open-Source & Author Footer Card -->
+                        <Border DockPanel.Dock="Bottom" Background="#121C38" BorderBrush="#253661"
+                                BorderThickness="1" CornerRadius="10" Padding="11,9">
+                            <StackPanel>
+                                <DockPanel>
+                                    <Button DockPanel.Dock="Right" Content="GitHub ↗" Click="OpenGitHub_Click"
+                                            Background="Transparent" BorderThickness="0" Padding="4,0" Cursor="Hand"
+                                            FontSize="10.2" Foreground="#A5B8FF" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="LeftFooterTitle" Text="✦ 开源 · 纯离线创作工坊" FontSize="11" FontWeight="SemiBold"
+                                               Foreground="{StaticResource GoldBrightBrush}"/>
+                                </DockPanel>
+                                <TextBlock x:Name="LeftFooterDesc"
+                                           Text="代码 MIT · 印章 CC BY-NC 4.0 · 创作归属权 100% 归您所有，零遥测不联网。"
+                                           FontSize="10.3" Foreground="{StaticResource TextMutedBrush}"
+                                           TextWrapping="Wrap" Margin="0,4,0,0" LineHeight="15"/>
+                            </StackPanel>
+                        </Border>
+
+                        <StackPanel>
+                            <!-- Animated Celestial Astrolabe Emblem -->
+                            <Grid Width="134" Height="134" HorizontalAlignment="Center" Margin="0,4,0,12">
+                                <Canvas Width="134" Height="134" RenderTransformOrigin="0.5,0.5">
+                                    <Canvas.RenderTransform>
+                                        <RotateTransform x:Name="OuterRingRotate" Angle="0"/>
+                                    </Canvas.RenderTransform>
+                                    <Ellipse Width="126" Height="126" Canvas.Left="4" Canvas.Top="4"
+                                             Stroke="#66D9B66B" StrokeThickness="1.2" StrokeDashArray="5 4"/>
+                                    <Ellipse Width="6" Height="6" Fill="#F0D28C" Canvas.Left="64" Canvas.Top="1"/>
+                                    <Ellipse Width="4.5" Height="4.5" Fill="#6E8EFB" Canvas.Left="64.8" Canvas.Top="127"/>
+                                    <Ellipse Width="4" Height="4" Fill="#5EEAD4" Canvas.Left="2" Canvas.Top="65"/>
+                                    <Ellipse Width="4" Height="4" Fill="#D9B66B" Canvas.Left="128" Canvas.Top="65"/>
+                                </Canvas>
+
+                                <Canvas Width="98" Height="98" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                        RenderTransformOrigin="0.5,0.5">
+                                    <Canvas.RenderTransform>
+                                        <RotateTransform x:Name="InnerRingRotate" Angle="0"/>
+                                    </Canvas.RenderTransform>
+                                    <Ellipse Width="92" Height="92" Canvas.Left="3" Canvas.Top="3"
+                                             Stroke="#886E8EFB" StrokeThickness="1.1"/>
+                                    <Ellipse Width="74" Height="74" Canvas.Left="12" Canvas.Top="12"
+                                             Stroke="#55D9B66B" StrokeThickness="0.9" StrokeDashArray="2 3"/>
+                                    <Ellipse Width="5.5" Height="5.5" Fill="#5EEAD4" Canvas.Left="79" Canvas.Top="17"/>
+                                </Canvas>
+
+                                <Border Width="52" Height="52" CornerRadius="26" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                        BorderBrush="{StaticResource GoldPrimaryBrush}" BorderThickness="1.4">
+                                    <Border.Background>
+                                        <RadialGradientBrush>
+                                            <GradientStop Color="#283E78" Offset="0"/>
+                                            <GradientStop Color="#0D152B" Offset="1"/>
+                                        </RadialGradientBrush>
+                                    </Border.Background>
+                                    <Border.Effect>
+                                        <DropShadowEffect Color="#D9B66B" BlurRadius="18" Opacity="0.45" ShadowDepth="0"/>
+                                    </Border.Effect>
+                                    <TextBlock Text="✦" FontSize="25" Foreground="{StaticResource GoldBrightBrush}"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-2,0,0"/>
+                                </Border>
+                            </Grid>
+
+                            <!-- Brand title + Author -->
+                            <TextBlock Text="星图" FontFamily="{StaticResource FontDisplay}"
+                                       FontSize="26" FontWeight="Bold" HorizontalAlignment="Center"
+                                       Foreground="{StaticResource GoldBrightBrush}"/>
+                            <TextBlock Text="ASTRAL ATLAS" FontSize="10.2" HorizontalAlignment="Center"
+                                       Foreground="{StaticResource TextMutedBrush}" Margin="0,1,0,6"/>
+
+                            <Border HorizontalAlignment="Center" Background="#2BF59E0B" BorderBrush="#88F59E0B"
+                                    BorderThickness="1" CornerRadius="10" Padding="11,3" Margin="0,0,0,5">
+                                <TextBlock x:Name="LeftModeBadgeText" Text="BETA 0.1 · 公开测试版"
+                                           FontSize="10.5" FontWeight="SemiBold" Foreground="#FCD34D"/>
+                            </Border>
+
+                            <TextBlock x:Name="LeftAuthorText" Text="by LKfukurou" FontSize="11"
+                                       HorizontalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}"
+                                       Margin="0,0,0,18"/>
+
+                            <!-- 3-Step Vertical Constellation Progress Rail -->
+                            <StackPanel x:Name="InstallStepperPanel" Margin="10,0,0,0">
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                    <Border x:Name="Step1Dot" Width="22" Height="22" CornerRadius="11"
+                                            Background="{StaticResource GoldPrimaryBrush}"
+                                            BorderBrush="{StaticResource GoldBrightBrush}" BorderThickness="1.2">
+                                        <TextBlock x:Name="Step1Num" Text="1" FontSize="11" FontWeight="Bold"
+                                                   Foreground="#0A0F1E" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock x:Name="Step1Label" Text="启程与安装配置" FontSize="12.5" FontWeight="SemiBold"
+                                               Foreground="{StaticResource GoldBrightBrush}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                                </StackPanel>
+                                <Rectangle Width="1.5" Height="15" Fill="#2D3E69" HorizontalAlignment="Left" Margin="10.2,0,0,4"/>
+
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                    <Border x:Name="Step2Dot" Width="22" Height="22" CornerRadius="11"
+                                            Background="#15203E" BorderBrush="#344775" BorderThickness="1.2">
+                                        <TextBlock x:Name="Step2Num" Text="2" FontSize="11" FontWeight="SemiBold"
+                                                   Foreground="{StaticResource TextMutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock x:Name="Step2Label" Text="镌刻星图程序" FontSize="12.5"
+                                               Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                                </StackPanel>
+                                <Rectangle Width="1.5" Height="15" Fill="#2D3E69" HorizontalAlignment="Left" Margin="10.2,0,0,4"/>
+
+                                <StackPanel Orientation="Horizontal">
+                                    <Border x:Name="Step3Dot" Width="22" Height="22" CornerRadius="11"
+                                            Background="#15203E" BorderBrush="#344775" BorderThickness="1.2">
+                                        <TextBlock x:Name="Step3Num" Text="3" FontSize="11" FontWeight="SemiBold"
+                                                   Foreground="{StaticResource TextMutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock x:Name="Step3Label" Text="启航就绪" FontSize="12.5"
+                                               Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </DockPanel>
+                </Grid>
+            </Border>
+
+            <!-- ==================== RIGHT INTERACTIVE STAGE ==================== -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="44"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Custom Drag Caption Bar (Isolated from Right Buttons) -->
+                <Grid Grid.Row="0" Margin="20,6,12,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Background="Transparent" MouseLeftButtonDown="DragArea_MouseDown">
+                        <TextBlock x:Name="TopStageHint" Text="✦ 星图 · 桌面端安装向导" FontSize="11.5"
+                                   Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center"
+                                   IsHitTestVisible="False"/>
+                    </Border>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button x:Name="LangToggleBtn" Content="🌐 EN" Style="{StaticResource GhostButtonStyle}"
+                                Focusable="False" Padding="9,3" FontSize="11" Margin="0,0,8,0"
+                                Click="ToggleLanguage_Click"
+                                ToolTip="Switch installer language / 切换安装向导语言"/>
+                        <Button Style="{StaticResource CaptionBtnStyle}" Margin="0,0,4,0" Click="Minimize_Click">
+                            <Path Data="M 0,5 L 10,5" Width="10" Height="10"
+                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                  StrokeThickness="1.25" SnapsToDevicePixels="True"/>
+                        </Button>
+                        <Button x:Name="CloseBtn" Style="{StaticResource CaptionCloseBtnStyle}" Click="Close_Click">
+                            <Path Data="M 1,1 L 9,9 M 9,1 L 1,9" Width="10" Height="10"
+                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                  StrokeThickness="1.25" SnapsToDevicePixels="True"/>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+
+                <!-- ==================== STAGE 1: SETUP CONFIG ==================== -->
+                <DockPanel x:Name="StageSetup" Grid.Row="1" Margin="28,4,28,22" Visibility="Visible">
+                    <!-- Bottom action bar -->
+                    <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+                        <Button x:Name="StartInstallBtn" DockPanel.Dock="Right" Content="✦ 立即安装星图 →"
+                                Style="{StaticResource GoldButtonStyle}" IsEnabled="False" Opacity="0.45"
+                                Click="StartInstall_Click"/>
+                        <TextBlock x:Name="DiskSpaceText" Text="预计占用约 120 MB" FontSize="11.3"
+                                   Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center"/>
+                    </DockPanel>
+
+                    <StackPanel>
+                        <TextBlock x:Name="SetupHeadingText" Text="欢迎安装「星图 · AstralAtlas」"
+                                   FontFamily="{StaticResource FontDisplay}"
+                                   FontSize="21.5" FontWeight="Bold" Foreground="{StaticResource GoldBrightBrush}"/>
+                        <TextBlock x:Name="SetupSubtitleText"
+                                   Text="开源离线世界观与 OC 创作工坊 · Beta 0.1 首个公开测试版（作者：LKfukurou）"
+                                   FontSize="12.2" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,14"/>
+
+                        <!-- Custom Install Path Card -->
+                        <Border Background="{StaticResource BgSurfaceBrush}" BorderBrush="{StaticResource BorderSubtleBrush}"
+                                BorderThickness="1" CornerRadius="12" Padding="14,12" Margin="0,0,0,10">
+                            <StackPanel>
+                                <DockPanel Margin="0,0,0,7">
+                                    <TextBlock x:Name="NoAdminBadgeText" DockPanel.Dock="Right" Text="无需管理员权限"
+                                               FontSize="10.8" Foreground="#6EE7B7" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="InstallDirTitleText" Text="安装目录（可自定义路径）" FontSize="12.5" FontWeight="SemiBold"
+                                               Foreground="{StaticResource TextPrimaryBrush}"/>
+                                </DockPanel>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="InstallPathBox" Style="{StaticResource AtlasInputStyle}"
+                                             Margin="0,0,8,0" TextChanged="InstallPathBox_TextChanged"/>
+                                    <Button x:Name="BrowseBtn" Grid.Column="1" Content="📁 浏览…" Style="{StaticResource GhostButtonStyle}"
+                                            Padding="13,7" Click="BrowseFolder_Click"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Options Card -->
+                        <Border Background="{StaticResource BgSurfaceBrush}" BorderBrush="{StaticResource BorderSubtleBrush}"
+                                BorderThickness="1" CornerRadius="12" Padding="14,12" Margin="0,0,0,10">
+                            <StackPanel>
+                                <TextBlock x:Name="OptionsTitleText" Text="快捷方式与系统集成" FontSize="12.5" FontWeight="SemiBold"
+                                           Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+
+                                <UniformGrid Columns="2">
+                                    <CheckBox x:Name="ChkDesktop" Style="{StaticResource CelestialCheckBoxStyle}"
+                                              IsChecked="True" Content="创建桌面快捷方式" Margin="0,0,8,7"/>
+                                    <CheckBox x:Name="ChkStartMenu" Style="{StaticResource CelestialCheckBoxStyle}"
+                                              IsChecked="True" Content="添加到「开始」菜单" Margin="0,0,0,7"/>
+                                    <CheckBox x:Name="ChkAtlasAssoc" Style="{StaticResource CelestialCheckBoxStyle}"
+                                              IsChecked="True" Content="关联 .atlas 世界档案包"/>
+                                    <CheckBox x:Name="ChkUninstallReg" Style="{StaticResource CelestialCheckBoxStyle}"
+                                              IsChecked="True" Content="注册 Windows 卸载项"/>
+                                </UniformGrid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Concise Beta 0.1 & License Notice + Agreement Checkbox -->
+                        <Border Background="#16203B" BorderBrush="#2D4273" BorderThickness="1"
+                                CornerRadius="11" Padding="13,10">
+                            <StackPanel>
+                                <TextBlock x:Name="BetaNoticeText" FontSize="11.3" Foreground="{StaticResource TextSecondaryBrush}"
+                                           TextWrapping="Wrap" LineHeight="17" Margin="0,0,0,8"
+                                           Text="✦ Beta 0.1 公开测试说明：本版为首个公开测试发行版（纯净无历史测试数据，含 5 国语言与完整示例世界「星海遗典」）。创作数据独立存放，未来升级不丢档；源码遵循 MIT 协议，76 枚内嵌手绘印章遵循 CC BY-NC 4.0（禁止单独提取转售），您的原创作品版权 100% 归您所有。"/>
+                                <CheckBox x:Name="ChkAcceptNotice" Style="{StaticResource CelestialCheckBoxStyle}"
+                                          IsChecked="False" FontWeight="SemiBold"
+                                          Foreground="{StaticResource GoldBrightBrush}"
+                                          Content="我已阅读开源协议与 Beta 0.1 测试版说明"
+                                          Checked="ChkAcceptNotice_Changed" Unchecked="ChkAcceptNotice_Changed"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </DockPanel>
+
+                <!-- ==================== STAGE 2: INSTALLING PROGRESS ==================== -->
+                <DockPanel x:Name="StageProgress" Grid.Row="1" Margin="28,10,28,24" Visibility="Collapsed">
+                    <TextBlock x:Name="ProgressFooterHint" DockPanel.Dock="Bottom" Text="请稍候，正在为您准备全新的星图创作环境…"
+                               FontSize="11.5" Foreground="{StaticResource TextMutedBrush}" Margin="0,12,0,0"/>
+
+                    <StackPanel>
+                        <TextBlock x:Name="ProgressTitleText" Text="正在镌刻「星图 · Beta 0.1」"
+                                   FontFamily="{StaticResource FontDisplay}" FontSize="22" FontWeight="Bold"
+                                   Foreground="{StaticResource GoldBrightBrush}"/>
+                        <DockPanel Margin="0,8,0,12">
+                            <TextBlock DockPanel.Dock="Right" x:Name="ProgressPercentText" Text="0%"
+                                       FontFamily="{StaticResource FontDisplay}" FontSize="18" FontWeight="Bold"
+                                       Foreground="{StaticResource GoldBrightBrush}"/>
+                            <TextBlock x:Name="ProgressStatusText" Text="正在初始化安装任务…"
+                                       FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}"
+                                       VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                        </DockPanel>
+
+                        <Border x:Name="ProgressTrack" Height="12" CornerRadius="6"
+                                Background="#0B1122" BorderBrush="#263761" BorderThickness="1"
+                                Margin="0,0,0,18" ClipToBounds="True">
+                            <Border x:Name="ProgressFill" HorizontalAlignment="Left" Width="0" CornerRadius="6">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                        <GradientStop Color="#6E8EFB" Offset="0"/>
+                                        <GradientStop Color="#D9B66B" Offset="0.65"/>
+                                        <GradientStop Color="#F6DFA4" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                            </Border>
+                        </Border>
+
+                        <TextBlock x:Name="DeployLogLabel" Text="部署记录：" FontSize="11.5" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,6"/>
+                        <Border Background="#0A1021" BorderBrush="{StaticResource BorderSubtleBrush}"
+                                BorderThickness="1" CornerRadius="10" Padding="12,10" Height="235">
+                            <ScrollViewer x:Name="LogScroller" VerticalScrollBarVisibility="Auto">
+                                <ItemsControl x:Name="InstallLogList">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding}" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}"
+                                                       Margin="0,0,0,5" TextWrapping="Wrap"/>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </Border>
+                    </StackPanel>
+                </DockPanel>
+
+                <!-- ==================== STAGE 3: INSTALL COMPLETE ==================== -->
+                <DockPanel x:Name="StageComplete" Grid.Row="1" Margin="28,12,28,24" Visibility="Collapsed">
+                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+                        <Button x:Name="FinishInstallBtn" Content="✦ 完成并启航" Style="{StaticResource GoldButtonStyle}" Click="FinishInstall_Click"/>
+                    </StackPanel>
+
+                    <StackPanel>
+                        <Border Width="52" Height="52" CornerRadius="26" HorizontalAlignment="Left"
+                                Background="#2634D399" BorderBrush="#8034D399" BorderThickness="1.3" Margin="0,0,0,14">
+                            <TextBlock Text="✓" FontSize="26" FontWeight="Bold" Foreground="#6EE7B7"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+
+                        <TextBlock x:Name="CompleteTitleText" Text="星图 · Beta 0.1 已安装完成！" FontFamily="{StaticResource FontDisplay}"
+                                   FontSize="23" FontWeight="Bold" Foreground="{StaticResource GoldBrightBrush}"/>
+                        <TextBlock x:Name="CompleteSubtitleText" Text="全新的星辰世界已为您点亮，可在软件左下角「设置」中随时切换 5 国语言。"
+                                   FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,5,0,18"/>
+
+                        <Border Background="{StaticResource BgSurfaceBrush}" BorderBrush="{StaticResource BorderSubtleBrush}"
+                                BorderThickness="1" CornerRadius="12" Padding="15,13" Margin="0,0,0,16">
+                            <StackPanel>
+                                <TextBlock x:Name="InstalledLocLabel" Text="安装位置：" FontSize="11.5" Foreground="{StaticResource TextMutedBrush}"/>
+                                <TextBlock x:Name="InstalledLocationText" FontSize="12.5" Foreground="{StaticResource TextPrimaryBrush}"
+                                           TextWrapping="Wrap" Margin="0,3,0,8"/>
+                                <TextBlock x:Name="InstalledSummaryText" FontSize="11.5" Foreground="#6EE7B7" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+
+                        <CheckBox x:Name="ChkLaunchNow" Style="{StaticResource CelestialCheckBoxStyle}"
+                                  IsChecked="True" Content="安装完成后立即启动「星图 · AstralAtlas」" Margin="0,0,0,10"/>
+                        <CheckBox x:Name="ChkOpenFolder" Style="{StaticResource CelestialCheckBoxStyle}"
+                                  IsChecked="False" Content="打开安装目录查看程序文件"/>
+                    </StackPanel>
+                </DockPanel>
+
+                <!-- ==================== UNINSTALL STAGE ==================== -->
+                <DockPanel x:Name="StageUninstall" Grid.Row="1" Margin="28,12,28,24" Visibility="Collapsed">
+                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+                        <Button x:Name="UninstallCancelBtn" Content="取消" Style="{StaticResource GhostButtonStyle}"
+                                Width="92" Margin="0,0,10,0" Click="Close_Click"/>
+                        <Button x:Name="ConfirmUninstallBtn" Content="确认卸载星图"
+                                Style="{StaticResource DangerButtonStyle}" Click="StartUninstall_Click"/>
+                    </StackPanel>
+
+                    <StackPanel>
+                        <TextBlock x:Name="UninstallTitleText" Text="卸载「星图 · AstralAtlas」" FontFamily="{StaticResource FontDisplay}"
+                                   FontSize="22" FontWeight="Bold" Foreground="#F9A8B4"/>
+                        <TextBlock x:Name="UninstallSubtitleText" Text="将移除本机安装的星图程序文件、快捷方式及系统注册项。"
+                                   FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,5,0,16"/>
+
+                        <Border Background="{StaticResource BgSurfaceBrush}" BorderBrush="{StaticResource BorderSubtleBrush}"
+                                BorderThickness="1" CornerRadius="12" Padding="15,13" Margin="0,0,0,14">
+                            <StackPanel>
+                                <TextBlock x:Name="UninstallDirLabel" Text="待卸载程序目录：" FontSize="11.5" Foreground="{StaticResource TextMutedBrush}"/>
+                                <TextBlock x:Name="UninstallDirText" FontSize="12.5" Foreground="{StaticResource TextPrimaryBrush}"
+                                           TextWrapping="Wrap" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#15223C" BorderBrush="#2E4775" BorderThickness="1"
+                                CornerRadius="12" Padding="15,13">
+                            <StackPanel>
+                                <TextBlock x:Name="UninstallSafeTitle" Text="🛡 您的创作数据默认安全保留" FontSize="13" FontWeight="SemiBold"
+                                           Foreground="#6EE7B7" Margin="0,0,0,6"/>
+                                <TextBlock x:Name="UninstallSafeDesc" Text="默认卸载不会删除独立用户目录中的世界观、角色档案、立绘与地图，重装新版后仍可无缝继续创作。"
+                                           FontSize="11.8" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                                <CheckBox x:Name="ChkRemoveUserData" Style="{StaticResource CelestialCheckBoxStyle}"
+                                          IsChecked="False" Foreground="#FCA5A5"
+                                          Content="同时永久删除本地用户创作数据（谨慎勾选，删除后无法恢复）"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </DockPanel>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
